@@ -1,0 +1,248 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}{{ form_title|default:"Create / Edit News Article" }}{% endblock %}
+
+{% block content %}
+
+
+<div class="min-h-screen bg-gray-300 dark:bg-gray-900 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-5xl mx-auto">
+
+       <!-- Section Title Start -->
+        <div
+            x-data="{ 
+            sectionTitle: `Create a News Article`, 
+            sectionTitleText: `Na vei tukutuku se News kaburaki mai na veitabani were ena loma ni Tabacakacaka ko Kalabu.` 
+            }">
+
+            <div class="animate_top bb ze rj ki xn vq mt-12">
+            <h2 x-text="sectionTitle" class="text-blue-600 fk vj pr kk wm on/5 gq/2 bb _b"></h2>
+            <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+            </div>
+
+        </div>
+        <!-- Section Title End -->
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="mb-8 space-y-3">
+            {% for message in messages %}
+            <div class="flex items-center gap-3 p-4 rounded-xl bg-{{ message.tags }}-50 dark:bg-{{ message.tags }}-900/30 border border-{{ message.tags }}-200 dark:border-{{ message.tags }}-800">
+                <svg class="w-6 h-6 text-{{ message.tags }}-600 dark:text-{{ message.tags }}-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    {% if message.tags == 'success' %}
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    {% else %}
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    {% endif %}
+                </svg>
+                <span class="text-{{ message.tags }}-800 dark:text-{{ message.tags }}-200">{{ message }}</span>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Form -->
+        <form method="post" enctype="multipart/form-data" class="space-y-8">
+            {% csrf_token %}
+
+            <!-- Basic Information -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        Basic Information
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div>
+                        <label for="{{ form.title.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 required">
+                            Article Title
+                        </label>
+
+                        <!-- Bigger textarea instead of single-line input -->
+                        {{ form.title|add_class:"block w-full px-4 py-3 text-base border border-gray-300 dark:border-gray-600 rounded-lg bg-white dark:bg-gray-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition resize-y min-h-[100px]" }}
+
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
+                            A clear, engaging title that captures attention (up to 200 characters recommended)
+                        </p>
+
+                        {% if form.title.errors %}
+                            <p class="mt-1 text-sm text-red-600 dark:text-red-400">
+                                {{ form.title.errors }}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div>
+                            <label for="{{ form.category.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Category</label>
+                            {{ form.category }}
+                            {% if form.category.errors %}<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.category.errors }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.news_type.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 required">Article Type</label>
+                            {{ form.news_type }}
+                            {% if form.news_type.errors %}<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.news_type.errors }}</p>{% endif %}
+                        </div>
+                        <div>
+                            <label for="{{ form.status.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1 required">Status</label>
+                            {{ form.status }}
+                            {% if form.status.errors %}<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.status.errors }}</p>{% endif %}
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="{{ form.excerpt.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Excerpt</label>
+                        {{ form.excerpt }}
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Short summary (max 300 characters) – shown in listings</p>
+                        {% if form.excerpt.errors %}<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.excerpt.errors }}</p>{% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        Article Content
+                    </h2>
+                </div>
+                <div class="p-6">
+                    {{ form.content }}
+                    {% if form.content.errors %}<p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ form.content.errors }}</p>{% endif %}
+                    <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">Use the editor to format text, add images, links, videos, etc.</p>
+                </div>
+            </div>
+
+            <!-- Media -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                        </svg>
+                        Images & Media
+                    </h2>
+                </div>
+                <div class="p-6 space-y-8">
+                    <div>
+                        <label for="{{ form.cover_image.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Cover Image</label>
+                        {{ form.cover_image }}
+                        {% if form.instance.cover_image %}
+                        <div class="mt-4">
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Current cover:</p>
+                            <img src="{{ form.instance.cover_image.url }}" alt="Cover" class="max-h-64 rounded-lg shadow-md object-cover">
+                        </div>
+                        {% endif %}
+                        {% if form.cover_image.errors %}<p class="mt-2 text-sm text-red-600 dark:text-red-400">{{ form.cover_image.errors }}</p>{% endif %}
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">Recommended: 1200×630px (16:9 ratio)</p>
+                    </div>
+
+                    <div class="mt-6">
+                        <label for="{{ form.images.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                            Gallery Images (Multiple)
+                        </label>
+
+                        <!-- Make sure it shows a clear button -->
+                        <input type="file" name="images" multiple accept="image/*" 
+                            class="block w-full text-sm text-gray-900 border border-gray-300 rounded-lg cursor-pointer bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                            id="{{ form.images.id_for_label }}">
+
+                        <!-- Help text -->
+                        <p class="mt-2 text-xs text-gray-500 dark:text-gray-400">
+                            Select multiple images for photo galleries or events. Recommended size: up to 5MB each.
+                        </p>
+
+                        {% if form.images.errors %}
+                            <p class="mt-2 text-sm text-red-600 dark:text-red-400">
+                                {{ form.images.errors }}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    {% if existing_images %}
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-4">Current Gallery</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                            {% for image in existing_images %}
+                            <div class="group relative rounded-lg overflow-hidden shadow-md bg-gray-100 dark:bg-gray-700">
+                                <img src="{{ image.image.url }}" alt="{{ image.caption|default:'Gallery image' }}" class="w-full h-40 object-cover">
+                                <div class="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition flex items-center justify-center">
+                                    <form method="post" action="{% url 'news:delete_news_image' image.pk %}" class="opacity-0 group-hover:opacity-100 transition">
+                                        {% csrf_token %}
+                                        <button type="submit" onclick="return confirm('Delete this image?')" 
+                                                class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm shadow-lg">
+                                            Delete
+                                        </button>
+                                    </form>
+                                </div>
+                                {% if image.caption %}
+                                <p class="mt-2 text-xs text-gray-600 dark:text-gray-400 text-center truncate">{{ image.caption }}</p>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- SEO & Publishing -->
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden">
+                <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
+                    <h2 class="text-xl font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+                        <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        SEO & Publishing
+                    </h2>
+                </div>
+                <div class="p-6 space-y-6">
+                    <div>
+                        <label for="{{ form.meta_description.id_for_label }}" class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Meta Description</label>
+                        {{ form.meta_description }}
+                        <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">Short description for search engines (max 160 characters)</p>
+                        {% if form.meta_description.errors %}<p class="mt-1 text-sm text-red-600 dark:text-red-400">{{ form.meta_description.errors }}</p>{% endif %}
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700">
+                            {{ form.is_published }}
+                            <span class="text-gray-900 dark:text-white font-medium">Publish this article (visible to public)</span>
+                        </label>
+
+                        <label class="flex items-center gap-3 p-4 bg-amber-50 dark:bg-amber-900/20 rounded-xl border border-amber-200 dark:border-amber-700">
+                            {{ form.is_featured }}
+                            <span class="text-gray-900 dark:text-white font-medium">Feature on homepage</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-4 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <a href="{% url 'news:admin_news_list' %}" 
+                   class="inline-flex items-center px-6 py-3 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-700 transition">
+                    Cancel
+                </a>
+
+                <div class="flex flex-col sm:flex-row gap-4">                    
+                    <button type="submit" 
+                            class="inline-flex items-center gap-2 px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl shadow-lg transition">
+                        {{ submit_text|default:"Publish Article" }}
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+{% endblock %}

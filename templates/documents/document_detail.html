@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-12">
+  <h1 class="text-3xl font-bold mb-4">{{ document.title }}</h1>
+  <p class="mb-4">{{ document.description }}</p>
+  <p class="text-sm text-gray-500 mb-6">Category: {{ document.category.name }} | Uploaded: {{ document.upload_date|date }}</p>
+  <a href="{{ document.file.url }}" download class="px-6 py-3 bg-blue-600 text-white rounded-lg">Download File</a>
+</div>
+{% endblock %}

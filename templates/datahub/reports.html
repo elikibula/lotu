@@ -1,0 +1,298 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Attendance Reports - TC Kalabu{% endblock %}
+
+{% block content %}
+<section class="ji gp uq bg-blue-100">
+    <div class="container mx-auto bg-blue-100 px-4 pt-20 md:pt-24 lg:pt-12">
+        
+        <!-- Section Title Start -->
+        <div
+            x-data="{ 
+            sectionTitle: `Attendance Reports`, 
+            sectionTitleText: `Vakasokumuni ni ripote ni attendance ni Tabacakacaka ko Kalabu.` 
+            }">
+
+            <div class="animate_top bb ze rj ki xn vq">
+            <h2 x-text="sectionTitle" class="text-blue-600 fk vj pr kk wm on/5 gq/2 bb _b"></h2>
+            <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+            </div>
+
+        </div>
+        <!-- Section Title End -->
+
+        <!-- Filter Section -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-8 mt-6">
+            <h2 class="text-xl font-bold text-blue-600 dark:text-white mb-4">Digitaka na Valenilotu kei na Soqoni keina Date</h2>
+            
+            <form method="get" id="filterForm" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Church Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Valenilotu
+                    </label>
+                    <select 
+                        name="valenilotu"
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                    >
+                        <option value="">Valenilotu Kece</option>
+                        {% for church in churches %}
+                            <option value="{{ church.pk }}" {% if filters.valenilotu == church.pk|stringformat:"s" %}selected{% endif %}>
+                                {{ church.valenilotu }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Service Type Filter -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Soqoni
+                    </label>
+                    <select 
+                        name="service_type"
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                    >
+                        <option value="">Soqoni Kece</option>
+                        {% for value, label in service_types %}
+                            <option value="{{ value }}" {% if filters.service_type == value %}selected{% endif %}>
+                                {{ label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Date From -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Mai na Date
+                    </label>
+                    <input 
+                        type="date" 
+                        name="date_from"
+                        value="{{ filters.date_from|default:'' }}"
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                    >
+                </div>
+
+                <!-- Date To -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
+                        Kina Date
+                    </label>
+                    <input 
+                        type="date" 
+                        name="date_to"
+                        value="{{ filters.date_to|default:'' }}"
+                        class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                    >
+                </div>
+
+                <!-- Buttons -->
+                <div class="md:col-span-2 lg:col-span-4 flex flex-wrap gap-4">
+                    <button 
+                        type="submit"
+                        class="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition"
+                    >
+                        Digitaka
+                    </button>
+                    <a 
+                        href="{% url 'datahub:attendance_reports' %}"
+                        class="px-6 py-2 bg-gray-200 hover:bg-gray-300 dark:bg-gray-700 dark:hover:bg-gray-600 text-gray-800 dark:text-white rounded-lg transition"
+                    >
+                        Cleartaka nomu Digidigi
+                    </a>
+                    
+                    <!-- Export Buttons -->
+                    <div class="ml-auto flex gap-2">
+                        <button 
+                            type="button"
+                            onclick="exportReport('pdf')"
+                            class="px-6 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition flex items-center gap-2"
+                        >
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M6 2a2 2 0 00-2 2v12a2 2 0 002 2h8a2 2 0 002-2V7.414A2 2 0 0015.414 6L12 2.586A2 2 0 0010.586 2H6zm5 6a1 1 0 10-2 0v3.586l-1.293-1.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 11.586V8z" clip-rule="evenodd"/>
+                            </svg>
+                            Export PDF
+                        </button>
+                        <button 
+                            type="button"
+                            onclick="exportReport('excel')"
+                            class="px-6 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition flex items-center gap-2"
+                        >
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                            </svg>
+                            Export Excel
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- Summary Statistics -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                <div class="text-4xl font-bold text-blue-600 dark:text-blue-400 mb-2">
+                    {{ total_sessions }}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">Levu ni Soqoni </div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                <div class="text-4xl font-bold text-green-600 dark:text-green-400 mb-2">
+                    {{ total_attendance }}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">Levu ni Attendance</div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                <div class="text-4xl font-bold text-orange-600 dark:text-orange-400 mb-2">
+                    {{ total_visitors }}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">Levu ni Vulagi</div>
+            </div>
+
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 text-center">
+                <div class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">
+                    {{ avg_attendance }}
+                </div>
+                <div class="text-gray-600 dark:text-gray-400">Avg per Soqoni</div>
+            </div>
+        </div>
+
+        <!-- Sessions Table -->
+        <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+            <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Summary ni Soqoni ena Valenilotu</h2>
+            
+            {% if sessions %}
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                        <thead class="bg-gray-50 dark:bg-gray-700">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Date</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Valenilotu</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Soqoni</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Tiko Rawa</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Vulagi Tiko Rawa</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Total</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Wiliwili donu me tiko</th>
+                                <th class="px-6 py-3 text-center text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">%</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-blue-800 dark:text-gray-300 uppercase">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                            {% for session in sessions %}
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
+                                        {{ session.date|date:"d M Y" }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900 dark:text-white">
+                                        {{ session.valenilotu.valenilotu }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                                        {{ session.get_service_type_display }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                                        <span class="px-3 py-1 bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300 rounded-full font-semibold">
+                                            {{ session.attendance_count }}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                                        {% if session.visitor_count > 0 %}
+                                            <span class="px-3 py-1 bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300 rounded-full font-semibold">
+                                                {{ session.visitor_count }}
+                                            </span>
+                                        {% else %}
+                                            <span class="text-gray-400">0</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm font-bold text-gray-900 dark:text-white">
+                                        {{ session.attendance_count|add:session.visitor_count }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm text-gray-600 dark:text-gray-400">
+                                        {{ session.get_total_eligible_members }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-center text-sm">
+                                        {% with percentage=session.get_attendance_percentage %}
+                                            <span class="px-3 py-1 rounded-full font-bold
+                                                {% if percentage >= 80 %}bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-300
+                                                {% elif percentage >= 60 %}bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-300
+                                                {% elif percentage >= 40 %}bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300
+                                                {% else %}bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300{% endif %}">
+                                                {{ percentage }}%
+                                            </span>
+                                        {% endwith %}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                                        <a href="{% url 'datahub:attendance_detail' session.pk %}" class="text-blue-600 hover:text-blue-900 dark:text-blue-400 dark:hover:text-blue-300">
+                                            View →
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot class="bg-gray-50 dark:bg-gray-700">
+                            <tr class="font-bold">
+                                <td colspan="3" class="px-6 py-4 text-sm text-gray-900 dark:text-white">
+                                    TOTALS
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-green-600 dark:text-green-400">
+                                    {{ total_attendance }}
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-orange-600 dark:text-orange-400">
+                                    {{ total_visitors }}
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-gray-900 dark:text-white">
+                                    {{ total_attendance|add:total_visitors }}
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-gray-600 dark:text-gray-400">
+                                    —
+                                </td>
+                                <td class="px-6 py-4 text-center text-sm text-gray-900 dark:text-white">
+                                    —
+                                </td>
+                                <td></td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            {% else %}
+                <div class="text-center py-12 text-gray-500 dark:text-gray-400">
+                    <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z"/>
+                        <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 100 2h.01a1 1 0 100-2H7zm3 0a1 1 0 100 2h3a1 1 0 100-2h-3z" clip-rule="evenodd"/>
+                    </svg>
+                    <p class="text-lg">No sessions found for the selected filters</p>
+                    <p class="text-sm mt-2">Try adjusting your filter criteria</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<script>
+function exportReport(format) {
+    // Get current filter values
+    const form = document.getElementById('filterForm');
+    const formData = new FormData(form);
+    
+    // Build query string
+    const params = new URLSearchParams();
+    
+    for (const [key, value] of formData.entries()) {
+        if (value) {  // Only add non-empty values
+            params.append(key, value);
+        }
+    }
+    
+    // Add export format
+    params.append('export', format);
+    
+    // Create URL and redirect
+    const url = `{% url 'datahub:attendance_reports' %}?${params.toString()}`;
+    window.location.href = url;
+}
+</script>
+{% endblock %}

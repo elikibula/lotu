@@ -1,0 +1,609 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Valenilotu - TC Kalabu{% endblock %}
+
+{% block content %}
+<!-- ═══════════════════════════════════════════
+     TALATALA / LEADERSHIP SECTION
+     ═══════════════════════════════════════════ -->
+<section class="talatala-section">
+
+  <!-- Section Header -->
+  <p class="section-label">{{ tabacakacaka.tabacakacaka }}</p>
+  <h2 class="section-title">Na Veiliutaki ena loma ni Tabacakacaka</h2>
+  <div class="gold-rule"></div>
+
+  <div style="margin-top: 3rem;">
+
+    <!-- ① Talatala — FEATURED (full width) -->
+    <div class="leadership-grid">
+      <div class="leader-card featured">
+        <div class="leader-photo-wrap">
+          {% if tabacakacaka.photo_talatala %}
+            <img src="{{ tabacakacaka.photo_talatala.url }}" alt="{{ tabacakacaka.yaca_ni_talatala }}">
+          {% else %}
+            <div class="leader-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+        <div class="leader-divider"></div>
+        <div class="leader-details">
+          <div class="leader-role">Turaga nai Talatala</div>
+          <div class="leader-name">{{ tabacakacaka.yaca_ni_talatala|default:"—" }}</div>
+          {% if tabacakacaka.phone_talatala %}
+            <a href="tel:{{ tabacakacaka.phone_talatala }}" class="leader-phone">
+              <svg viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+              {{ tabacakacaka.phone_talatala }}
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div><!-- /featured row -->
+
+    <!-- ②③④⑤ Remaining 4 officials -->
+    <div class="leadership-sub-grid">
+
+      <!-- ② Tuirara Levu -->
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          {% if tabacakacaka.photo_tuirara_levu %}
+            <img src="{{ tabacakacaka.photo_tuirara_levu.url }}" alt="{{ tabacakacaka.tuirara_levu }}">
+          {% else %}
+            <div class="leader-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+        <div class="leader-role">Tuirara Levu</div>
+        <div class="leader-name">{{ tabacakacaka.tuirara_levu|default:"—" }}</div>
+        {% if tabacakacaka.phone_tuirara_levu %}
+          <a href="tel:{{ tabacakacaka.phone_tuirara_levu }}" class="leader-phone">
+            <svg viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            {{ tabacakacaka.phone_tuirara_levu }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- ③ Vukevuke ni Tuirara Levu -->
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          {% if tabacakacaka.photo_vukevuke_tuirara_levu %}
+            <img src="{{ tabacakacaka.photo_vukevuke_tuirara_levu.url }}" alt="{{ tabacakacaka.vukevuke_ni_tuirara_levu }}">
+          {% else %}
+            <div class="leader-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+        <div class="leader-role">Vukevuke ni Tuirara</div>
+        <div class="leader-name">{{ tabacakacaka.vukevuke_ni_tuirara_levu|default:"—" }}</div>
+        {% if tabacakacaka.phone_vukevuke_tuirara_levu %}
+          <a href="tel:{{ tabacakacaka.phone_vukevuke_tuirara_levu }}" class="leader-phone">
+            <svg viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            {{ tabacakacaka.phone_vukevuke_tuirara_levu }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- ④ Vunivola -->
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          {% if tabacakacaka.photo_vunivola %}
+            <img src="{{ tabacakacaka.photo_vunivola.url }}" alt="{{ tabacakacaka.vunivola }}">
+          {% else %}
+            <div class="leader-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+        <div class="leader-role">Vunivola</div>
+        <div class="leader-name">{{ tabacakacaka.vunivola|default:"—" }}</div>
+        {% if tabacakacaka.phone_vunivola %}
+          <a href="tel:{{ tabacakacaka.phone_vunivola }}" class="leader-phone">
+            <svg viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            {{ tabacakacaka.phone_vunivola }}
+          </a>
+        {% endif %}
+      </div>
+
+      <!-- ⑤ Dauniyau -->
+      <div class="leader-card">
+        <div class="leader-photo-wrap">
+          {% if tabacakacaka.photo_dauniyau %}
+            <img src="{{ tabacakacaka.photo_dauniyau.url }}" alt="{{ tabacakacaka.dauniyau }}">
+          {% else %}
+            <div class="leader-photo-placeholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2M12 11a4 4 0 100-8 4 4 0 000 8z"/>
+              </svg>
+            </div>
+          {% endif %}
+        </div>
+        <div class="leader-role">Dauniyau</div>
+        <div class="leader-name">{{ tabacakacaka.dauniyau|default:"—" }}</div>
+        {% if tabacakacaka.phone_dauniyau %}
+          <a href="tel:{{ tabacakacaka.phone_dauniyau }}" class="leader-phone">
+            <svg viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
+            {{ tabacakacaka.phone_dauniyau }}
+          </a>
+        {% endif %}
+      </div>
+
+    </div><!-- /leadership-sub-grid -->
+
+    <!-- Additional Notes -->
+    {% if tabacakacaka.vakamacala_tale_eso %}
+    <div class="notes-card">
+      <svg class="notes-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+      </svg>
+      <p>{{ tabacakacaka.vakamacala_tale_eso }}</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+<!-- ═══ END TALATALA SECTION ═══ -->
+
+<!-- Hero Section -->
+<section class="relative bg-blue-600 text-white py-20 md:py-32">
+  <div class="absolute inset-0 bg-black/20"></div>
+  <div class="relative container mx-auto px-6 text-center">
+    <h1 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+      Valenilotu ena loma ni Tabacakacaka
+    </h1>
+    <p class="text-xl md:text-2xl opacity-90 max-w-3xl mx-auto">
+      Na vei tukutuku me baleta na 13 na Valenilotu ena loma ni Tabacakacaka ko Kalabu.
+    </p>
+  </div>
+</section>
+
+<!-- Churches Grid Section -->
+<section class="py-16 md:py-24 bg-blue-100 dark:bg-gray-900">
+  <div class="container mx-auto px-6">
+    
+    <!-- Churches Grid -->
+    {% if valenilotu_list %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {% for church in valenilotu_list %}
+          <article class="bg-white dark:bg-gray-800 rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition-all duration-300 group">
+            
+            <!-- Church Image/Gallery -->
+            {% if church.images.first %}
+              <div class="relative h-56 overflow-hidden">
+                <img 
+                  src="{{ church.images.first.image.url }}" 
+                  alt="{{ church.valenilotu }}"
+                  class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                />
+                {% if church.images.count > 1 %}
+                  <div class="absolute top-4 right-4 bg-black/70 text-white px-3 py-1 rounded-full text-sm flex items-center gap-1">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/>
+                    </svg>
+                    {{ church.images.count }}
+                  </div>
+                {% endif %}
+              </div>
+            {% else %}
+              <!-- Default gradient if no image -->
+              <div class="h-56 bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                <svg class="w-24 h-24 text-white/30" fill="currentColor" viewBox="0 0 20 20">
+                  <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+            {% endif %}
+
+            <!-- Church Content -->
+            <div class="p-6">
+              <!-- Church Name -->
+              <h2 class="text-2xl font-bold mb-3">
+                <a 
+                  href="{% url 'datahub:valenilotu_detail' church.pk %}" 
+                  class="text-gray-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition"
+                >
+                  {{ church.valenilotu }}
+                </a>
+              </h2>
+
+              <!-- Address -->
+              {% if church.address %}
+                <div class="flex items-start gap-2 text-gray-600 dark:text-gray-400 mb-3">
+                  <svg class="w-5 h-5 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                  </svg>
+                  <span>{{ church.address }}</span>
+                </div>
+              {% endif %}
+
+              <!-- Phone Contact -->
+              {% if church.phone_contact %}
+                <div class="flex items-center gap-2 text-gray-600 dark:text-gray-400 mb-3">
+                  <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                  </svg>
+                  <span>{{ church.phone_contact }}</span>
+                </div>
+              {% endif %}
+
+              <!-- Leadership Section -->
+              <div class="border-t border-gray-200 dark:border-gray-700 pt-4 mt-4 space-y-3 max-h-64 overflow-y-auto">
+                
+                <!-- Vakatawa -->
+                {% if church.yaca_ni_vakatawa %}
+                  <div class="flex items-start gap-3">
+                    {% if church.photo_vakatawa %}
+                      <img 
+                        src="{{ church.photo_vakatawa.url }}" 
+                        alt="{{ church.yaca_ni_vakatawa }}"
+                        class="w-12 h-12 rounded-full object-cover border-2 border-blue-500 flex-shrink-0"
+                      />
+                    {% else %}
+                      <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-900 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-blue-600 dark:text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                      </div>
+                    {% endif %}
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Vakatawa</div>
+                      <div class="font-semibold text-gray-900 dark:text-white truncate">{{ church.yaca_ni_vakatawa }}</div>
+                      {% if church.phone_vakatawa %}
+                        <div class="text-xs text-gray-600 dark:text-gray-400 flex items-center gap-1 mt-1">
+                          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                          </svg>
+                          <span>{{ church.phone_vakatawa }}</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}
+
+                <!-- Tuirara -->
+                {% if church.tuirara %}
+                  <div class="flex items-start gap-3">
+                    {% if church.photo_tuirara %}
+                      <img 
+                        src="{{ church.photo_tuirara.url }}" 
+                        alt="{{ church.tuirara }}"
+                        class="w-12 h-12 rounded-full object-cover border-2 border-green-500 flex-shrink-0"
+                      />
+                    {% else %}
+                      <div class="w-12 h-12 rounded-full bg-green-100 dark:bg-green-900 flex items-center justify-center flex-shrink-0">
+                        <svg class="w-6 h-6 text-green-600 dark:text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                          <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                        </svg>
+                      </div>
+                    {% endif %}
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs text-gray-500 dark:text-gray-400">Tuirara</div>
+                      <div class="font-semibold text-gray-900 dark:text-white truncate">{{ church.tuirara }}</div>
+                      {% if church.phone_tuirara %}
+                        <div class="text-xs text-gray-600 dark:text-gray-400 flex items-center gap-1 mt-1">
+                          <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                          </svg>
+                          <span>{{ church.phone_tuirara }}</span>
+                        </div>
+                      {% endif %}
+                    </div>
+                  </div>
+                {% endif %}                
+              </div>
+
+              <!-- View Details Button -->
+              <div class="mt-6">
+                <a 
+                  href="{% url 'datahub:valenilotu_detail' church.pk %}" 
+                  class="block w-full text-center px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition shadow-md hover:shadow-lg"
+                >
+                  View Full Details →
+                </a>
+              </div>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <!-- Empty State -->
+      <div class="text-center py-20">
+        <svg class="w-24 h-24 mx-auto text-gray-400 dark:text-gray-600 mb-4" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+        </svg>
+        <h3 class="text-2xl font-semibold text-gray-900 dark:text-white mb-2">No Churches Found</h3>
+        <p class="text-gray-600 dark:text-gray-400">There are currently no churches in the database.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section class="py-16 bg-gradient-to-br from-blue-600 to-purple-600 text-white">
+  <div class="container mx-auto px-6 text-center">
+    <h2 class="text-3xl md:text-4xl font-bold mb-4">
+      Join Our Faith Community
+    </h2>
+    <p class="text-xl opacity-90 mb-8 max-w-2xl mx-auto">
+      Experience worship, fellowship, and spiritual growth at one of our churches.
+    </p>
+    <a 
+      href="#" 
+      class="inline-block px-8 py-4 bg-white text-blue-600 font-semibold rounded-lg hover:bg-gray-100 transition shadow-lg hover:shadow-xl"
+    >
+      Contact Us
+    </a>
+  </div>
+</section>
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;600&display=swap');
+
+  /* ── Leadership Section Variables ── */
+  :root {
+    --gold:    #C9A84C;
+    --gold-lt: #E8D49A;
+    --navy:    #1A2744;
+    --navy-lt: #243160;
+    --cream:   #FAF7F2;
+    --text-dark: #1A1A2E;
+  }
+
+  /* ── Talatala Section Wrapper ── */
+  .talatala-section {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--navy-lt) 100%);
+    padding: 5rem 1.5rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* decorative cross watermark */
+  .talatala-section::before {
+    content: '✝';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 32rem;
+    color: rgba(255,255,255,0.025);
+    pointer-events: none;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .talatala-section .section-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gold);
+    text-align: center;
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .talatala-section .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 700;
+    color: #fff;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+
+  .talatala-section .section-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-weight: 300;
+  }
+
+  /* gold rule */
+  .gold-rule {
+    width: 60px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 0.75rem auto 0;
+  }
+
+  /* ============================================
+   LEADERSHIP LAYOUT
+============================================ */
+
+/* Featured Row */
+.leadership-grid {
+    display: block;
+    width: 100%;
+    margin-bottom: 3rem;
+}
+
+/* Make Featured Card Full Width */
+.leader-card.featured {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* 4 Officials Grid */
+.leadership-sub-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+/* Responsive Layout */
+@media (max-width: 1200px) {
+    .leadership-sub-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .leadership-sub-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+  .leader-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(201,168,76,0.25);
+    border-radius: 1rem;
+    padding: 1.75rem 1.25rem 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .leader-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .leader-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.35);
+    border-color: rgba(201,168,76,0.6);
+  }
+  .leader-card:hover::after { opacity: 1; }
+
+  /* Photo */
+  .leader-photo-wrap {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 1rem;
+  }
+
+  .leader-photo-wrap img,
+  .leader-photo-placeholder {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--gold);
+    box-shadow: 0 0 0 4px rgba(201,168,76,0.2);
+    display: block;
+  }
+
+  .leader-card.featured .leader-photo-wrap img,
+  .leader-card.featured .leader-photo-placeholder {
+    width: 110px;
+    height: 110px;
+  }
+
+  .leader-photo-placeholder {
+    background: rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .leader-photo-placeholder svg {
+    width: 44px;
+    height: 44px;
+    color: rgba(255,255,255,0.3);
+  }
+
+  /* Role badge */
+  .leader-role {
+    font-family: 'Lato', sans-serif;
+    font-size: 1.0rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.3rem;
+  }
+
+  /* Name */
+  .leader-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .leader-card.featured .leader-name {
+    font-size: 1.6rem;
+  }
+
+  /* Phone pill */
+  .leader-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.65);
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 999px;
+    padding: 0.3rem 0.75rem;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .leader-phone:hover {
+    color: var(--gold-lt);
+    background: rgba(201,168,76,0.12);
+  }
+
+  .leader-phone svg {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    fill: currentColor;
+  }
+
+  /* Notes card */
+  .notes-card {
+    max-width: 1100px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 1rem;
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-top: 5rem;
+  }
+
+  .notes-card .notes-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: var(--gold);
+    opacity: 0.8;
+  }
+
+  .notes-card p {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    font-style: italic;
+  }
+</style>
+
+{% endblock %}

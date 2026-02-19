@@ -1,0 +1,243 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Take Attendance - {{ session.valenilotu }} - TC Kalabu{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 pt-20 md:pt-24 lg:pt-28">
+    
+    <!-- Session Info Header -->
+    <div class="bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-xl p-6 mb-8 shadow-lg">
+        <h1 class="text-3xl font-bold mb-2">{{ session.valenilotu.valenilotu }}</h1>
+        <div class="flex flex-wrap gap-4 text-sm opacity-90">
+            <span class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd"/>
+                </svg>
+                {{ session.date|date:"l, F d, Y" }}
+            </span>
+            <span class="flex items-center gap-2">
+                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                </svg>
+                {{ session.get_service_type_display }}
+            </span>
+            {% if session.time_start %}
+                <span class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+                    </svg>
+                    {{ session.time_start }}
+                </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <form method="post" id="attendanceForm">
+        {% csrf_token %}
+        
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <!-- Members Attendance (Left 2/3) -->
+            <div class="lg:col-span-2">
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Members Attendance</h2>
+                        <div class="flex gap-2">
+                            <button 
+                                type="button" 
+                                onclick="selectAll()"
+                                class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-sm rounded-lg transition"
+                            >
+                                Select All
+                            </button>
+                            <button 
+                                type="button" 
+                                onclick="deselectAll()"
+                                class="px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white text-sm rounded-lg transition"
+                            >
+                                Clear All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Count -->
+                    <div class="mb-4 p-4 bg-blue-50 dark:bg-blue-900/30 rounded-lg">
+                        <div class="text-center">
+                            <span class="text-3xl font-bold text-blue-600 dark:text-blue-400" id="count">0</span>
+                            <span class="text-gray-600 dark:text-gray-400 ml-2">members selected</span>
+                        </div>
+                    </div>
+
+                    <!-- Search Box -->
+                    <div class="mb-4">
+                        <input 
+                            type="text" 
+                            id="memberSearch" 
+                            placeholder="Search members by name..."
+                            class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 dark:bg-gray-700 dark:text-white"
+                            onkeyup="filterMembers()"
+                        >
+                    </div>
+
+                    <!-- Members Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[600px] overflow-y-auto" id="membersGrid">
+                        {% for member in members %}
+                            <label class="member-item flex items-center p-4 bg-gray-50 dark:bg-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/30 rounded-lg cursor-pointer transition border-2 border-transparent hover:border-blue-500"
+                                   data-name="{{ member.yaca_ni_vavakoso|lower }} {{ member.yaca_ni_vuvale|lower }}">
+                                <input 
+                                    type="checkbox" 
+                                    name="members" 
+                                    value="{{ member.pk }}"
+                                    {% if member.pk in present_member_ids %}checked{% endif %}
+                                    onchange="updateCount()"
+                                    class="w-5 h-5 text-blue-600 rounded focus:ring-blue-500 mr-3"
+                                >
+                                <div class="flex-1">
+                                    <div class="font-semibold text-gray-900 dark:text-white">
+                                        {{ member.yaca_ni_vavakoso }} {{ member.yaca_ni_vuvale }}
+                                    </div>
+                                    <div class="text-sm text-gray-600 dark:text-gray-400">
+                                        {{ member.get_tutu_vakalotu_display|default:"" }}
+                                        {% if member.age %} • {{ member.age }} yrs{% endif %}
+                                    </div>
+                                </div>
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visitors Section (Right 1/3) -->
+            <div>
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 sticky top-24">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">Visitors</h2>
+                    
+                    <div id="visitorsContainer" class="space-y-4 mb-4 max-h-[500px] overflow-y-auto">
+                        <!-- Visitor form template will be added here -->
+                    </div>
+
+                    <button 
+                        type="button" 
+                        onclick="addVisitor()"
+                        class="w-full px-4 py-3 bg-orange-600 hover:bg-orange-700 text-white rounded-lg transition flex items-center justify-center gap-2"
+                    >
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
+                        </svg>
+                        Add Visitor
+                    </button>
+
+                    <!-- Submit Button -->
+                    <div class="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
+                        <button 
+                            type="submit"
+                            class="w-full px-6 py-4 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition shadow-lg hover:shadow-xl text-lg"
+                        >
+                            Save Attendance
+                        </button>
+                        <a 
+                            href="{% url 'datahub:attendance_dashboard' %}"
+                            class="block text-center mt-3 text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-gray-200"
+                        >
+                            Cancel
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+<script>
+// Count selected members
+function updateCount() {
+    const checked = document.querySelectorAll('input[name="members"]:checked').length;
+    document.getElementById('count').textContent = checked;
+}
+
+// Select all members
+function selectAll() {
+    document.querySelectorAll('input[name="members"]').forEach(cb => cb.checked = true);
+    updateCount();
+}
+
+// Deselect all members
+function deselectAll() {
+    document.querySelectorAll('input[name="members"]').forEach(cb => cb.checked = false);
+    updateCount();
+}
+
+// Filter members by search
+function filterMembers() {
+    const searchTerm = document.getElementById('memberSearch').value.toLowerCase();
+    const memberItems = document.querySelectorAll('.member-item');
+    
+    memberItems.forEach(item => {
+        const name = item.getAttribute('data-name');
+        if (name.includes(searchTerm)) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+// Add visitor form
+let visitorCount = 0;
+function addVisitor() {
+    visitorCount++;
+    const container = document.getElementById('visitorsContainer');
+    const visitorForm = `
+        <div class="visitor-form p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg border-2 border-orange-200 dark:border-orange-800" id="visitor-${visitorCount}">
+            <div class="flex justify-between items-start mb-3">
+                <h3 class="font-semibold text-gray-900 dark:text-white">Visitor ${visitorCount}</h3>
+                <button 
+                    type="button" 
+                    onclick="removeVisitor(${visitorCount})"
+                    class="text-red-600 hover:text-red-800"
+                >
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd"/>
+                    </svg>
+                </button>
+            </div>
+            <input 
+                type="text" 
+                name="visitor_name[]" 
+                placeholder="Name *"
+                required
+                class="w-full px-3 py-2 mb-2 border border-gray-300 dark:border-gray-600 rounded focus:ring-2 focus:ring-orange-500 dark:bg-gray-700 dark:text-white text-sm"
+            >
+            <input 
+                type="tel" 
+                name="visitor_phone[]" 
+                placeholder="Phone"
+                class="w-full px-3 py-2 mb-2 border border-gray-300 dark:border-gray-600 rounded focus:ring-2 focus:ring-orange-500 dark:bg-gray-700 dark:text-white text-sm"
+            >
+            <input 
+                type="text" 
+                name="visitor_address[]" 
+                placeholder="Address"
+                class="w-full px-3 py-2 mb-2 border border-gray-300 dark:border-gray-600 rounded focus:ring-2 focus:ring-orange-500 dark:bg-gray-700 dark:text-white text-sm"
+            >
+            <textarea 
+                name="visitor_notes[]" 
+                placeholder="Notes / How they heard about us"
+                rows="2"
+                class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded focus:ring-2 focus:ring-orange-500 dark:bg-gray-700 dark:text-white text-sm"
+            ></textarea>
+        </div>
+    `;
+    container.insertAdjacentHTML('beforeend', visitorForm);
+}
+
+// Remove visitor form
+function removeVisitor(id) {
+    document.getElementById(`visitor-${id}`).remove();
+}
+
+// Initialize count on load
+updateCount();
+</script>
+{% endblock %}

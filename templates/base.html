@@ -1,0 +1,408 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabacakacaka ko Kalabu</title>
+  <link rel="icon" href="{% static 'images/favicon.ico' %}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+ 
+
+  <!--Full Calendar V6-->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script> 
+  <!--End Full Calendar-->
+
+ <!-- Google Fonts (Optional but recommended) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+</head>
+
+<body x-data="{ page: '{{ active_page|default:'home' }}', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
+  x-init="
+         darkMode = JSON.parse(localStorage.getItem('darkMode'));
+         $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
+  :class="{'b eh': darkMode === true}">
+  
+  <!-- ===== Header Start ===== -->
+
+  <header class="g s r vd ya cj" :class="{ 'hh sm _k dj bl ll' : stickyMenu }"
+    @scroll.window="stickyMenu = (window.pageYOffset > 20) ? true : false">
+    <div class="bb ze ki xn 2xl:ud-px-0 oo wf yf i">
+      <div class="vd to/4 tc wf yf">
+        <a href="index.html">
+          <img class="om" src="{% static 'images/logo-dark.png'%}" alt="Logo Light" />
+          <img class="xc nm" src="{% static 'images/logo-dark.png'%}" alt="Logo Dark" />
+        </a>
+                  
+        <!-- Hamburger Toggle BTN -->
+
+        <button class="po rc" @click="navigationOpen = !navigationOpen">
+          <span class="rc i pf re pd">
+            <span class="du-block h q vd yc">
+              <span class="rc i r s eh um tg te rd eb ml jl dl" :class="{ 'ue el': !navigationOpen }"></span>
+              <span class="rc i r s eh um tg te rd eb ml jl fl" :class="{ 'ue qr': !navigationOpen }"></span>
+              <span class="rc i r s eh um tg te rd eb ml jl gl" :class="{ 'ue hl': !navigationOpen }"></span>
+            </span>
+            <span class="du-block h q vd yc lf">
+              <span class="rc eh um tg ml jl el h na r ve yc" :class="{ 'sd dl': !navigationOpen }"></span>
+              <span class="rc eh um tg ml jl qr h s pa vd rd" :class="{ 'sd rr': !navigationOpen }"></span>
+            </span>
+          </span>
+        </button>
+      </div>
+      <div class="vd wo/4 sd qo f ho oo wf yf" :class="{ 'd hh rm sr td ud qg ug jc yh': navigationOpen }">
+             
+        <nav>
+          <ul class="tc _o sf yo cg ep text-gray-800">
+
+            <li><a href="/" class="xl" :class="{ 'mk': page === 'home' }">Home</a></li>
+
+            <li>
+                <a href="/datahub/valenilotu" class="xl"
+                  :class="{ 'mk': page === 'valenilotu' }">
+                  Tabacakacaka kei na Valenilotu
+                </a>
+            </li>
+
+            <!-- ===== Dropdown Menu for Veitabana Eso ===== -->
+            <li class="relative group" x-data="{ open: false }">
+              <!-- Trigger -->
+              <a 
+                href="#!" 
+                class="xl tc wf yf bg flex items-center gap-1 cursor-pointer"
+                @mouseenter="open = true"
+                @mouseleave="open = false"
+                @click.prevent="open = !open"
+              >
+                Veitabana Eso
+                <svg 
+                  :class="{ 'rotate-180': open }" 
+                  class="th mm we fd pf transition-transform duration-300" 
+                  xmlns="http://www.w3.org/2000/svg" 
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                >
+                  <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                </svg>
+              </a>
+
+              <!-- Dropdown -->
+              <div 
+                x-show="open"
+                @mouseenter="open = true"
+                @mouseleave="open = false"
+                class="absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 w-64 md:w-80 overflow-hidden pointer-events-auto"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+              >
+                <div class="bg-gray-200 dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800">
+                  <ul class="divide-y divide-gray-100 dark:divide-gray-800">
+                    <!-- Public links (always visible) -->
+                    <li>
+                      <a 
+                        href="/news" 
+                        class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                              hover:bg-blue-600 hover:text-white 
+                              dark:hover:bg-blue-700 dark:hover:text-white 
+                              transition duration-300 rounded-xl mx-2 my-1"
+                      >
+                        <img 
+                          src="{% static 'images/megaphone.png' %}" 
+                          alt="News icon" 
+                          class="w-5 h-5 flex-shrink-0 opacity-90 group-hover:opacity-100 transition"
+                        />
+                        News
+                      </a>
+                    </li>
+                    <li>
+                      <a 
+                        href="/calendar" 
+                        class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                              hover:bg-blue-600 hover:text-white 
+                              dark:hover:bg-blue-700 dark:hover:text-white 
+                              transition duration-300 rounded-xl mx-2 my-1"
+                      >
+                        <img 
+                          src="{% static 'images/calendar.png' %}" 
+                          alt="Calendar icon" 
+                          class="w-5 h-5 flex-shrink-0 opacity-90 group-hover:opacity-100 transition"
+                        />
+                        Tuvatuva ni Veiqaravi
+                      </a>
+                    </li>
+                    <li>
+                      <a 
+                        href="/documents" 
+                        class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                              hover:bg-blue-600 hover:text-white 
+                              dark:hover:bg-blue-700 dark:hover:text-white 
+                              transition duration-300 rounded-xl mx-2 my-1"
+                      >
+                        <img 
+                          src="{% static 'images/documentation.png' %}" 
+                          alt="Documents icon" 
+                          class="w-5 h-5 flex-shrink-0 opacity-90 group-hover:opacity-100 transition"
+                        />
+                        Ai Vola eso
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </li>          
+          
+            {% if user.is_authenticated %}
+              <!-- ===== Dropdown Menu for DASHBOARDS ===== -->
+              <li class="relative group" x-data="{ open: false }">
+                <!-- Trigger -->
+                <a 
+                  href="#!" 
+                  class="xl tc wf yf bg inline-flex items-center justify-center gap-2 px-6 py-2 bg-blue-600 text-white font-semibold rounded-full shadow-md hover:bg-blue-700 hover:shadow-lg transition duration-300 cursor-pointer"
+                  :class="{ 'mk': ['attendance','dashboard','documents_dashboard','news_dashboard'].includes(page) }"
+                  @mouseenter="open = true"
+                  @mouseleave="open = false"
+                  @click.prevent="open = !open"
+                >
+                  DASHBOARDS
+                  <svg 
+                    :class="{ 'rotate-180': open }" 
+                    class="th mm we fd pf transition-transform duration-300" 
+                    xmlns="http://www.w3.org/2000/svg" 
+                    viewBox="0 0 512 512"
+                    fill="currentColor"
+                  >
+                    <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                  </svg>
+                </a>
+
+                <!-- Dropdown -->
+                <div 
+                  x-show="open"
+                  @mouseenter="open = true"
+                  @mouseleave="open = false"
+                  class="absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 w-64 md:w-80 overflow-hidden pointer-events-auto"
+                  x-transition:enter="transition ease-out duration-200"
+                  x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                  x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                  x-transition:leave="transition ease-in duration-150"
+                  x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                  x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                >
+                  <div class="bg-gray-200 dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800">
+                    <ul class="divide-y divide-gray-100 dark:divide-gray-800">
+                      <li>
+                        <a 
+                          href="{% url 'datahub:attendance_dashboard' %}"  
+                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                                hover:bg-blue-600 hover:text-white 
+                                dark:hover:bg-blue-700 dark:hover:text-white 
+                                transition duration-300 rounded-xl mx-2 my-1"
+                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'attendance' }"
+                        >
+                          <img src="{% static 'images/contract.png' %}" alt="Attendance icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
+                          Attendance Dashboard
+                        </a>
+                      </li>
+                      <li>
+                        <a 
+                          href="{% url 'datahub:main_dashboard' %}"  
+                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                                hover:bg-blue-600 hover:text-white 
+                                dark:hover:bg-blue-700 dark:hover:text-white 
+                                transition duration-300 rounded-xl mx-2 my-1"
+                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'dashboard' }"
+                        >
+                          <img src="{% static 'images/dashboard.png' %}" alt="Dashboard icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
+                          DATAHUB Dashboard
+                        </a>
+                      </li>
+                      <li>
+                        <a 
+                          href="{% url 'documents:admin_dashboard' %}"  
+                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                                hover:bg-blue-600 hover:text-white 
+                                dark:hover:bg-blue-700 dark:hover:text-white 
+                                transition duration-300 rounded-xl mx-2 my-1"
+                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'documents_dashboard' }"
+                        >
+                          <img src="{% static 'images/google-docs.png' %}" alt="Documents Dashboard icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
+                          Documents Dashboard
+                        </a>
+                      </li>
+                      <li>
+                        <a 
+                          href="{% url 'news:admin_dashboard' %}"  
+                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
+                                hover:bg-blue-600 hover:text-white 
+                                dark:hover:bg-blue-700 dark:hover:text-white 
+                                transition duration-300 rounded-xl mx-2 my-1"
+                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'news_dashboard' }"
+                        >
+                          <img src="{% static 'images/newspaper.png' %}" alt="News Dashboard icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
+                          News Dashboard
+                        </a>
+                      </li>
+                    </ul>
+                  </div>
+                </div>            
+              </li>
+              {% endif %}            
+          </ul>
+        </nav>
+      </div>          
+
+     <div class="tc wf ig pb no">
+
+  {% if user.is_authenticated %}
+    <form method="POST" action="{% url 'logout_view' %}" class="inline">
+      {% csrf_token %}
+      <button
+        type="submit"
+        :class="{ 'opacity-90' : page === 'home', 'shadow-lg' : page === 'home' && stickyMenu }"
+        class="inline-flex items-center justify-center px-6 py-2 min-w-[120px] bg-red-600 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-xl transition duration-300">
+        Sign Out
+      </button>
+    </form>
+  {% else %}
+    <a href="{% url 'login_view' %}"
+      :class="{ 'opacity-90' : page === 'home', 'shadow-lg' : page === 'home' && stickyMenu }"
+      class="inline-flex items-center justify-center px-6 py-2 min-w-[120px] bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-xl transition duration-300">
+      Sign In
+    </a>
+  {% endif %}
+
+</div>
+
+    </div>
+  </header>
+
+  <!-- ===== Header End ===== -->
+
+  <!-- Main Content -->
+  <main>
+    {% block content %}{% endblock %}
+
+  <!--Calendar Modals-->
+
+  <!-- Shared Event Modal (used on homepage and calendar page) -->
+<div id="eventModal" class="fixed inset-0 z-[100] hidden bg-black/60 flex items-center justify-center overflow-y-auto">
+  <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-lg w-[90%] max-h-[90vh] overflow-y-auto m-4">
+    <!-- Modal Header -->
+    <div class="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-6 py-4 flex justify-between items-center z-10">
+      <h3 id="modalTitle" class="text-2xl font-bold text-blue-600 dark:text-white"></h3>
+      <button id="closeModal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-3xl leading-none">
+        ×
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div id="modalContent" class="px-6 py-6 text-gray-700 dark:text-gray-300 prose dark:prose-invert max-w-none">
+      <!-- Content injected here -->
+    </div>
+  </div>
+</div>
+
+<!--End Calendar Modals-->
+
+<script>
+// Shared modal controls (used by all calendars)
+const modal = document.getElementById('eventModal');
+const modalTitle = document.getElementById('modalTitle');
+const modalContent = document.getElementById('modalContent');
+const closeModalBtn = document.getElementById('closeModal');
+
+if (closeModalBtn) {
+  closeModalBtn.onclick = () => modal.classList.add('hidden');
+}
+if (modal) {
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  };
+}
+
+// Shared function to show modal for any event
+function showEventModal(eventInfo) {
+  if (!modal || !eventInfo) return;
+
+  modalTitle.textContent = eventInfo.title || 'Event Details';
+
+  let html = `
+    <div class="space-y-5">
+      <p><strong>Date:</strong> ${eventInfo.start.toLocaleString([], {
+        weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+        hour: 'numeric', minute: '2-digit'
+      })}</p>
+  `;
+
+  if (eventInfo.end) {
+    html += `<p><strong>Ends:</strong> ${eventInfo.end.toLocaleString([], {
+      hour: 'numeric', minute: '2-digit'
+    })}</p>`;
+  }
+
+  if (eventInfo.extendedProps?.location) {
+    html += `<p><strong>Location:</strong> ${eventInfo.extendedProps.location}</p>`;
+  }
+
+  html += `
+      <p class="mt-4 whitespace-pre-wrap">${eventInfo.extendedProps?.description || 'No description available.'}</p>
+  `;
+
+  html += '</div>';
+
+  modalContent.innerHTML = html;
+  modal.classList.remove('hidden');
+}
+</script>
+
+  </main>
+
+
+  <!-- ===== Footer Start ===== -->
+  <footer>
+    <div class="bb ze ki xn 2xl:ud-px-0 bg-blue-600">
+      <!-- Footer Bottom -->
+      <div class="bh ch pm tc uf sf yo wf xf ap cg fp bj">
+        
+        <div class="animate_top text-white">
+          <p class="text-center">
+            &copy; 2026 – {% now "Y" %}. Tabacakacaka ko Kalabu copyright. All rights reserved.     Powered by 
+            <a href="https://faithtech.pythonanywhere.com/" target="_blank">Faith Technology</a>
+          </p>
+        </div>
+      </div>
+      <!-- Footer Bottom -->
+    </div>
+  </footer>
+
+  <!-- ===== Footer End ===== -->
+
+  <!-- ====== Back To Top Start ===== -->
+  <button class="xc wf xf ie ld vg sr gh tr g sa ta _a" @click="window.scrollTo({top: 0, behavior: 'smooth'})"
+    @scroll.window="scrollTop = (window.pageYOffset > 50) ? true : false" :class="{ 'uc' : scrollTop }">
+    <svg class="uh se qd" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+      <path
+        d="M233.4 105.4c12.5-12.5 32.8-12.5 45.3 0l192 192c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L256 173.3 86.6 342.6c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3l192-192z" />
+    </svg>
+  </button>
+
+  <!-- ====== Back To Top End ===== -->
+
+  
+  <script defer src="{% static 'bundle.js' %}"></script>
+</body>
+
+</html>
+

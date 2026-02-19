@@ -1,0 +1,655 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block content %}
+
+<!-- ===== Hero Start ===== -->
+<section class="gj do ir hj sp jr i pg bg-gray-100">
+      <!-- Hero Images -->
+      <div class="xc fn zd/2 2xl:ud-w-187.5 bd 2xl:ud-h-171.5 h q r">        
+        <img src="{% static 'images/shape-04.svg' %}" alt="shape" class="h q r" />
+        <img src="{% static 'images/home.png' %}" alt="Talatala" class="h q r ua" />
+        <img 
+            src="{% static 'images/Logo.png' %}" 
+            alt="Logo" 
+            class="h q r ua animate-[spin_12s_linear_infinite_reverse] hover:scale-110 transition-transform"
+          />
+      </div>
+
+      <!-- Hero Content -->
+      <div class="bb ze ki xn 2xl:ud-px-0">
+        <div class="tc _o">
+          <div class="animate_left jn/2">
+            <h1 class="text-4xl md:text-5xl font-bold tracking-tight bg-gradient-to-r from-blue-600 via-indigo-500 via-purple-600 to-blue-600 bg-[length:200%_200%] bg-clip-text text-transparent drop-shadow-md">
+              Ni sa kidavaki ena yaca i Jisu Karisito ena bula maleka.
+            </h1>
+            <p class="fq">
+              Keimami nuitaka ni ko ni yaco mai ena bula maleka kei na marau. Oqo saka ga na neimami vatavata ni Tukutuku
+              na lewe ni Tabacakacaka ko Kalabu. Keimami nuitaka ni ko na marautaka na nomu veisiko saka tiko mai ena loma ni vatavata ni Tabacakacaka ko Kalabu oqo.
+            </p>
+
+            <div class="tc tf yo zf mb">
+              <a href="/calendar" class="px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition shadow-lg inline-flex items-center justify-center gap-2">
+                Tuvatuva ni Tabacakacaka (Vei-Vula)
+              </a>            
+              <a href="/documents" class="px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition shadow-lg inline-flex items-center justify-center gap-2">
+                Na vei Vola eso (Download)
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+</section>
+    <!-- ===== Hero End ===== -->
+
+
+<section class="events-section py-4 bg-gray-300">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-3xl mx-auto mb-4 animate-fade-in-up">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6 text-blue-600">
+        <span class="text-blue-600">
+          Tuvatuva ni Tabacakacaka
+        </span>
+      </h2>
+      <p class="text-lg text-gray-600 dark:text-gray-300">
+        Na i tuvatuva ni Tabacakacaka ena veisiga ni mataka. 
+      </p>
+    </div>
+
+    {% if upcoming_events %}
+        <div class="events-grid">
+            {% for event in upcoming_events %}
+            <div class="event-card">
+                <div class="event-header">
+                    <div class="event-date">
+                        {{ event.start|date:"l, F j, Y" }}
+                    </div>
+                    <h3>
+                        <a href="{% url 'event_detail' event.pk %}">{{ event.title }}</a>
+                    </h3>
+                    <div class="event-time">
+                        {% if event.all_day %}
+                            All Day Event
+                        {% elif event.end %}
+                            {{ event.start|date:"g:i A" }} - {{ event.end|date:"g:i A" }}
+                        {% else %}
+                            {{ event.start|date:"g:i A" }}
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="event-body">
+                    {% if event.location %}
+                    <div class="event-location">
+                        <span>📍</span>
+                        <span>{{ event.location }}</span>
+                    </div>
+                    {% endif %}
+                    
+                    {% if event.description %}
+                    <div class="event-description">
+                        {{ event.description|truncatewords:20 }}
+                    </div>
+                    {% endif %}                         
+                    
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-events">
+            <div class="no-events-icon">📅</div>
+            <p>No upcoming events at the moment.</p>
+            <p>Check back soon for new events!</p>
+        </div>
+    {% endif %}
+  </div>
+</section>
+
+    <!-- ===== Counter Section Start ===== -->
+     <!-- Section Header -->
+<section class="py-4 bg-red-100">
+  <div class="text-center max-w-3xl mx-auto mb-4 animate-fade-in-up">
+    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-blue-600">
+      <span class="text-blue-600">
+        Wiliwili ni Tabacakacaka
+      </span>
+    </h2>
+    <p class="text-lg text-gray-600 dark:text-gray-300">
+      Na i wiliwili ni Vavakoso ena loma ni Tabacakacaka
+    </p>
+  </div>     
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div class="max-w-6xl mx-auto">
+      <!-- Stats container with glass effect -->
+      <div class="bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-600 rounded-3xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+        <!-- Decorative elements -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl"></div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
+          
+          <!-- Counter Card 1 -->
+          <div class="counter-card group text-center bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl p-8 transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+            <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-4xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+              👥
+            </div>
+            <h2 class="text-5xl font-extrabold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent mb-3 counter-number">
+              {{ total_members }}
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 font-semibold text-lg">
+              Wiliwili ni Vavakoso
+            </p>
+          </div>
+
+          <!-- Counter Card 2 -->
+          <div class="counter-card group text-center bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl p-8 transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+            <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl flex items-center justify-center text-4xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+              ☀️
+            </div>
+            <h2 class="text-5xl font-extrabold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent mb-3 counter-number">
+              {{ siga_dina_count }}
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 font-semibold text-lg">
+              Wiliwili ni Siga Dina
+            </p>
+          </div>
+
+          <!-- Counter Card 3 -->
+          <div class="counter-card group text-center bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl p-8 transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
+            <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-purple-500 to-pink-600 rounded-2xl flex items-center justify-center text-4xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
+              📅
+            </div>
+            <h2 class="text-5xl font-extrabold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-3 counter-number">
+              {{ siga_tuberi_count }}
+            </h2>
+            <p class="text-gray-600 dark:text-gray-300 font-semibold text-lg">
+              Wiliwili ni Siga Tuberi
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== Counter Section End ===== -->
+
+<!-- ===== Latest News / Tukutuku ===== -->
+<section class="py-20 bg-gradient-to-b from-white to-gray-300">
+  <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+    
+    <!-- Section Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">
+        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
+          News ni Tabacakacaka
+        </span>
+      </h2>
+      <p class="text-lg text-gray-600 dark:text-gray-300">
+        Na vei tukutuku se News kaburaki mai na veitabani were ena loma ni Tabacakacaka ko Kalabu.
+      </p>
+    </div>
+
+    <!-- News Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      {% for news in latest_news %}
+        <!-- News Card -->
+        <article class="group bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 animate-fade-in-up" style="animation-delay: {{ forloop.counter0|add:1 }}00ms">
+          
+          <!-- Image -->
+          <div class="relative overflow-hidden aspect-video">
+            {% if news.cover_image %}
+              <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                   src="{{ news.cover_image.url }}" 
+                   alt="{{ news.title }}" />
+            {% else %}
+              <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
+                   src="{% static 'images/blog-01.png' %}" 
+                   alt="Default News" />
+            {% endif %}
+            
+            <!-- Gradient overlay -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+            
+            <!-- Floating badge -->
+            {% if news.news_type %}
+              <div class="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs font-bold backdrop-blur-md
+                         {% if news.news_type == 'gallery' %}bg-blue-500/90 text-white
+                         {% elif news.news_type == 'video' %}bg-red-500/90 text-white
+                         {% else %}bg-gray-900/90 text-white{% endif %}">
+                {{ news.news_type|title }}
+              </div>
+            {% endif %}
+
+            <!-- Read more button on hover -->
+            <a href="{{ news.get_absolute_url }}" 
+               class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+              <span class="px-6 py-3 bg-white text-gray-900 font-bold rounded-full transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-xl">
+                Wilika mada →
+              </span>
+            </a>
+          </div>
+
+          <!-- Content -->
+          <div class="p-6">
+            <!-- Meta -->
+            <div class="flex items-center justify-between text-sm text-gray-500 dark:text-gray-400 mb-4">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xs font-bold">
+                  {{ news.author.get_full_name|first|default:"A" }}
+                </div>
+                <span class="font-medium">{{ news.author.get_full_name|default:news.author.username|default:"Admin" }}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <span>{{ news.date_posted|date:"d M, Y" }}</span>
+              </div>
+            </div>
+
+            <!-- Title -->
+            <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+              <a href="{{ news.get_absolute_url }}">
+                {{ news.title }}
+              </a>
+            </h3>
+          </div>
+        </article>
+      {% empty %}
+        <div class="col-span-full text-center py-20">
+          <div class="w-24 h-24 mx-auto mb-6 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center text-4xl">
+            📰
+          </div>
+          <p class="text-gray-500 dark:text-gray-400 text-lg font-medium">
+            No news posts available yet.
+          </p>
+        </div>
+      {% endfor %}
+    </div>
+
+    <!-- View All Button -->
+    {% if latest_news %}
+      <div class="text-center animate-fade-in-up" style="animation-delay: 400ms">
+        <a href="/news" 
+           class="inline-flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-2xl hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 transform hover:scale-105">
+          Wilika kece tale eso
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+          </svg>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+<!-- ===== Latest News End ===== -->
+
+<!-- ===== Public Documents / Vola Tabacakacaka (Table Version for Homepage) ===== -->
+<div class="container mx-auto px-4 pt-12 md:pt-12 lg:pt-12 pb-12">
+  <!-- Section Title Start -->
+  <div
+    x-data="{ 
+      sectionTitle: `Nai Vola me nomu`, 
+      sectionTitleText: `Na i vola ka rawa ni vukea na nomu Lotu kei na nomu kila ka ena loma ni Lotu.` 
+    }">
+    <div class="animate_top bb ze rj ki xn vq">
+      <h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b text-blue-600"></h2>
+      <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+    </div>
+  </div>
+  <!-- Section Title End -->
+
+    {% if latest_documents %}
+    <div class="overflow-x-auto">
+      <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+        <thead class="bg-gray-50 dark:bg-gray-800">
+          <tr>
+            <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-gray-100">
+              Title / I Vola
+            </th>
+            <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-gray-100">
+              Uploaded
+            </th>
+            <th scope="col" class="px-6 py-4 text-left text-sm font-semibold text-gray-900 dark:text-gray-100">
+              Category
+            </th>
+            <th scope="col" class="px-6 py-4 text-right text-sm font-semibold text-gray-900 dark:text-gray-100">
+              Download
+            </th>
+          </tr>
+        </thead>
+        <tbody class="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
+          {% for document in latest_documents %}
+            <tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+              <td class="px-6 py-4 whitespace-nowrap">
+                <a href="{{ documents.get_absolute_url }}" class="text-blue-600 dark:text-blue-400 hover:underline">
+                  {{ document.title }}
+                </a>
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                {{ document.upload_date|date:"d M Y" }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                {{ document.category.name|default:"—" }}
+              </td>
+              <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                <a href="{{ document.file.url }}" 
+                   download 
+                   class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition">
+                  Download
+                </a>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <div class="text-center py-12 text-gray-500 dark:text-gray-400">
+      <p class="text-lg">No public documents available yet.</p>
+    </div>
+  {% endif %}
+</div>
+<!-- ===== Public Documents End ===== -->
+
+
+
+<!-- ===== CTA Start ===== -->
+    <section class="i pg gh ji">
+      <!-- Bg Shape -->
+      <img class="h p q" src="{% static 'images/shape-16.svg' %}" alt="Bg Shape" />
+
+      <div class="bb ye i z-10 ki xn dr">
+        <div class="tc uf sn tn un gg">
+          <div class="animate_left to/2">
+            <h2 class="fk vj zp pr lk ac">
+              Me qai sobuti kemuni na nona vakacegu kei na loloma na Kalou levu ko Jiova.
+            </h2>
+            <p class="lk">
+              Vinaka saka vakalevu na veisiko saka tiko mai ena loma ni vatavata ni Tabacakacaka ko Kalabu oqo. Keimami a nuitaka ni ko ni taleitaka 
+              na irova na vo vei drauni pepa ni vatavata oqo.
+            </p>
+          </div>
+          <div class="animate_right bf">
+            <a href="/calendar" class="px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition shadow-lg inline-flex items-center justify-center gap-2">
+                Tuvatuva ni Tabacakacaka (Vei-Vula)
+              </a>
+          </div>
+          
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CTA End ===== -->
+
+<!-- Event Detail Modal -->
+<div id="eventModal" class="fixed inset-0 z-[100] hidden bg-black/60 flex items-center justify-center overflow-y-auto">
+  <div class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl max-w-lg w-[90%] max-h-[90vh] overflow-y-auto m-4">
+    <!-- Modal Header -->
+    <div class="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 px-6 py-4 flex justify-between items-center z-10">
+      <h3 id="modalTitle" class="text-2xl font-bold text-blue-600 dark:text-white"></h3>
+      <button id="closeModal" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 text-3xl leading-none">
+        ×
+      </button>
+    </div>
+
+    <!-- Modal Body -->
+    <div id="modalContent" class="px-6 py-6 text-gray-700 dark:text-gray-300 prose dark:prose-invert max-w-none">
+      <!-- Content will be injected here -->
+    </div>
+  </div>
+</div>
+
+<style>
+              
+        /* ===== Counter Section ===== */
+        .counter-section {
+            width: 100%;
+            padding: 4rem 2rem;
+        }
+
+        .counter-container {
+            background: rgba(50, 106, 179, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+            margin-top: 1rem;
+        }
+
+        .counter-card {
+            position: relative;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .counter-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+
+        .counter-card:hover {
+            transform: translateY(-8px);
+            border-color: #667eea;
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.25);
+        }
+
+        .counter-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        /* Icon Container */
+        .counter-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .counter-card:hover .counter-icon {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Counter Number */
+        .counter-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+            animation: countUp 2s ease-out;
+        }
+
+        /* Counter Label */
+        .counter-label {
+            font-size: 1.125rem;
+            color: #4b5563;
+            font-weight: 600;
+            text-transform: capitalize;
+            letter-spacing: 0.025em;
+        }
+
+        /* Animations */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .counter-card {
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .counter-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .counter-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .counter-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .counter-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .counter-grid {
+                gap: 1.5rem;
+            }
+
+            .counter-number {
+                font-size: 2.5rem;
+            }
+
+            .counter-label {
+                font-size: 1rem;
+            }
+
+            .counter-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.75rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .counter-section {
+                padding: 2rem 1rem;
+            }
+
+            .counter-number {
+                font-size: 2rem;
+            }
+
+            .counter-card {
+                padding: 2rem 1rem;
+            }
+        }
+
+        /* Additional Decorative Elements */
+        .counter-container::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .counter-container {
+            position: relative;
+        }
+    </style>
+
+<script>
+// Counter Start
+ const observerOptions = {
+            threshold: 0.5,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animationPlayState = 'running';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.counter-card').forEach(card => {
+            observer.observe(card);
+        });
+
+//Counter End
+
+
+
+document.addEventListener('DOMContentLoaded', function () {
+  const calendarEl = document.getElementById('homeCalendar');
+
+  const calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'timeGridWeek',
+    headerToolbar: {
+      left: 'prev,next today',
+      center: 'title',
+      right: ''  // hide extra views
+    },
+    views: {
+      timeGridWeek: {
+        dayMaxEvents: true,
+        slotMinTime: '06:00:00',
+        slotMaxTime: '22:00:00',
+      }
+    },
+    events: {{ events_json|safe|default:"[]" }},
+    height: 'auto',
+    contentHeight: 'auto',
+    aspectRatio: 1.5,
+    eventClick: function(info) {
+      showEventModal(info.event);  // ← use shared modal function
+      info.jsEvent.preventDefault();
+    },
+    initialDate: new Date(),
+  });
+
+  calendar.render();
+});
+</script>
+
+    {% endblock %}

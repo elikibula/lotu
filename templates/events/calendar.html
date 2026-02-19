@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container mx-auto px-4 pt-20 md:pt-24 lg:pt-28">
+  <h1 class="text-3xl text-blue-600 font-bold mb-6 text-center md:text-center">
+    Tuvatuva ni Veiqaravi ena loma ni Tabacakacaka
+  </h1>
+
+  <!-- Calendar container -->
+  <div id="calendar" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-4 md:p-6 min-h-[600px]"></div>
+</div>
+
+
+<script>
+// Wait for DOM & FullCalendar to be ready
+document.addEventListener('DOMContentLoaded', function () {
+  const calendarEl = document.getElementById('calendar');
+  const modal = document.getElementById('eventModal');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalContent = document.getElementById('modalContent');
+  const closeModalBtn = document.getElementById('closeModal');
+
+  // Close modal handlers
+  closeModalBtn.onclick = () => modal.classList.add('hidden');
+  modal.onclick = (e) => {
+    if (e.target === modal) modal.classList.add('hidden');
+  };
+
+  // Escape key to close modal
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+      modal.classList.add('hidden');
+    }
+  });
+
+  // Initialize FullCalendar
+  const calendar = new FullCalendar.Calendar(calendarEl, {
+    initialView: 'dayGridMonth',
+    events: {{ events_json|safe|default:"[]" }},
+    height: 'auto',
+    contentHeight: 'auto',
+    aspectRatio: 1.35,
+    headerToolbar: {
+      left: 'prev,next today',
+      center: 'title',
+      right: 'dayGridMonth,timeGridWeek,timeGridDay'
+    },
+    eventClick: function (info) {
+      if (info.event.title || info.event.extendedProps.description) {
+        modalTitle.textContent = info.event.title || 'Event Details';
+
+        let html = `
+          <div class="space-y-4">
+            <p><strong>Date:</strong> ${info.event.start.toLocaleString([], {
+              weekday: 'long', year: 'numeric', month: 'long', day: 'numeric',
+              hour: 'numeric', minute: '2-digit'
+            })}</p>
+        `;
+
+        if (info.event.end) {
+          html += `<p><strong>Ends:</strong> ${info.event.end.toLocaleString([], {
+            hour: 'numeric', minute: '2-digit'
+          })}</p>`;
+        }
+
+        if (info.event.extendedProps.location) {
+          html += `<p><strong>Location:</strong> ${info.event.extendedProps.location}</p>`;
+        }
+
+        html += `
+            <p class="mt-4">${info.event.extendedProps.description || 'No description available.'}</p>
+        `;
+
+        html += '</div>';
+
+        modalContent.innerHTML = html;
+        modal.classList.remove('hidden');
+        info.jsEvent.preventDefault();
+      }
+    },
+    // Optional: better mobile experience
+    views: {
+      dayGridMonth: { dayMaxEvents: 3 },
+      timeGridWeek: { dayMaxEvents: true }
+    }
+  });
+
+  calendar.render();
+});
+</script>
+
+{% endblock %}

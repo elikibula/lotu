@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="py-12">
+  <h1 class="text-3xl font-bold mb-8">{{ category.name }}</h1>
+  <ul class="space-y-4">
+    {% for document in documents %}
+      <li class="p-4 bg-gray-100 rounded-lg">
+        <a href="{{ document.get_absolute_url }}" class="text-blue-600 hover:underline">{{ document.title }}</a>
+        <a href="{{ document.file.url }}" download class="inline-block mt-2 px-4 py-2 bg-blue-600 text-white rounded">Download</a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

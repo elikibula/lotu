@@ -1,0 +1,43 @@
+/* static/css/admin-custom.css */
+.form-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.25rem;
+}
+.dark .form-label {
+    color: #d1d5db;
+}
+
+.form-help {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: #6b7280;
+}
+.dark .form-help {
+    color: #9ca3af;
+}
+
+.form-error {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: #dc2626;
+}
+.dark .form-error {
+    color: #f87171;
+}
+
+.card {
+    background-color: white;
+    border-radius: 1rem;
+    box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    border: 1px solid #e5e7eb;
+    overflow: hidden;
+}
+.dark .card {
+    background-color: #1f2937;
+    border-color: #374151;
+}
+
+/* Add your other styles (btn, card-header, input-field, etc.) using plain CSS */

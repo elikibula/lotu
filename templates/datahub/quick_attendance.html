@@ -1,0 +1,80 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+
+{% block title %}Quick Attendance - {{ session }}{% endblock %}
+
+{% block content %}
+<h1>Quick Attendance Taking</h1>
+
+<div style="background: #f8f9fa; padding: 20px; margin-bottom: 20px; border-radius: 8px;">
+    <h2 style="margin-top: 0;">{{ session.valenilotu }}</h2>
+    <p>
+        <strong>Service:</strong> {{ session.get_service_type_display }}<br>
+        <strong>Date:</strong> {{ session.date }}<br>
+        <strong>Time:</strong> {{ session.time_start|default:"Not set" }}
+    </p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div style="margin-bottom: 20px;">
+        <button type="button" onclick="selectAll()" style="margin-right: 10px;">Select All</button>
+        <button type="button" onclick="deselectAll()" style="margin-right: 10px;">Deselect All</button>
+        <span style="margin-left: 20px; font-weight: bold;" id="count">0 selected</span>
+    </div>
+    
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; margin-bottom: 20px;">
+        {% for member in members %}
+            <label style="display: flex; align-items: center; padding: 10px; background: white; border: 2px solid #ddd; border-radius: 4px; cursor: pointer; transition: all 0.2s;"
+                   onmouseover="this.style.borderColor='#007bff'"
+                   onmouseout="this.style.borderColor='#ddd'">
+                <input 
+                    type="checkbox" 
+                    name="members" 
+                    value="{{ member.pk }}"
+                    {% if member.pk in present_member_ids %}checked{% endif %}
+                    onchange="updateCount()"
+                    style="margin-right: 10px; width: 20px; height: 20px;"
+                >
+                <div>
+                    <div style="font-weight: bold;">{{ member.yaca_ni_vavakoso }} {{ member.yaca_ni_vuvale }}</div>
+                    <div style="font-size: 12px; color: #666;">
+                        {{ member.get_tutu_vakalotu_display|default:"" }}
+                        {% if member.age %} - {{ member.age }} yrs{% endif %}
+                    </div>
+                </div>
+            </label>
+        {% endfor %}
+    </div>
+    
+    <div style="position: sticky; bottom: 0; background: white; padding: 20px; border-top: 2px solid #ddd; text-align: center;">
+        <button type="submit" style="padding: 15px 40px; background: #28a745; color: white; border: none; border-radius: 4px; font-size: 16px; font-weight: bold; cursor: pointer;">
+            Save Attendance
+        </button>
+        <a href="{% url 'admin:datahub_attendancesession_changelist' %}" style="margin-left: 20px; padding: 15px 40px; background: #6c757d; color: white; text-decoration: none; border-radius: 4px; display: inline-block;">
+            Cancel
+        </a>
+    </div>
+</form>
+
+<script>
+function updateCount() {
+    const checked = document.querySelectorAll('input[name="members"]:checked').length;
+    document.getElementById('count').textContent = checked + ' selected';
+}
+
+function selectAll() {
+    document.querySelectorAll('input[name="members"]').forEach(cb => cb.checked = true);
+    updateCount();
+}
+
+function deselectAll() {
+    document.querySelectorAll('input[name="members"]').forEach(cb => cb.checked = false);
+    updateCount();
+}
+
+// Initialize count on load
+updateCount();
+</script>
+{% endblock %}

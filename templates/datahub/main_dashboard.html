@@ -1,0 +1,885 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Dashboard - TC Kalabu{% endblock %}
+
+{% block content %}
+
+<section class="bg-blue-100">
+    <div class="container mx-auto px-4 pt-6 md:pt-24 lg:pt-28 pb-12">
+        
+        <!-- Section Title Start -->
+        <div
+            x-data="{ 
+            sectionTitle: `DATAHUB DASHBOARD`, 
+            sectionTitleText: `Na vanua era na cakacakataki ka kumuni kina na tukutuku ena loma ni Tabacakacaka ko Kalabu.` 
+            }">
+
+            <div class="animate_top bb ze rj ki xn vq mb-8">
+                <h2 x-text="sectionTitle" class="text-blue-600 fk vj pr kk wm on/5 gq/2 bb _b"></h2>
+                <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+            </div>
+
+        </div>
+        <!-- Section Title End -->
+
+        <!-- CRITICAL ALERTS SECTION -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+            
+            <!-- Alert for Siga Dina Eligibility -->
+            {% if eligible_count > 0 %}
+                <div class="bg-red-100 border-l-4 border-red-500 text-red-700 dark:bg-red-900/30 dark:border-red-600 dark:text-red-300 p-6 rounded-lg shadow-lg animate-pulse">
+                    <div class="flex items-start">
+                        <svg class="w-8 h-8 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                        </svg>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-bold mb-2">SIGA DINA! SIGA DINA!</h3>
+                            <div class="text-2xl font-bold text-center text-orange-800 dark:text-orange-300">{{ eligible_count }}</div>
+                            <p class="text-sm text-orange-700 dark:text-orange-400 mt-1">E gadrevi na veituberi me Siga Dina </p>
+                            <a href="#siga-dina-section" class="inline-block mt-2 text-sm underline hover:no-underline">
+                                O Cei so? →
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <!-- Unbaptized Adults Alert -->
+            {% if unbaptized_adults_count > 0 %}
+            <div class="bg-orange-100 dark:bg-orange-900/30 border-l-4 border-orange-500 p-6 rounded-lg shadow-lg">
+                <div class="flex items-start">
+                    <svg class="w-8 h-8 mr-3 text-orange-600 dark:text-orange-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    </svg>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-orange-800 dark:text-orange-300 mb-2">Sa Qase ka se bera ni Papitaiso</h3>
+                        <div class="text-2xl font-bold text-center dark:text-orange-300">{{ unbaptized_adults_count }}</div>
+                        <p class="text-sm text-orange-700 dark:text-orange-400 mt-1">E gadreva na veipapitaisotaki </p>
+                        <a href="#baptism-section" class="inline-block mt-2 text-sm underline hover:no-underline">
+                            View List →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- Inactive Members Alert -->
+            {% if inactive_members_count > 0 %}
+            <div class="bg-yellow-100 dark:bg-yellow-900/30 border-l-4 border-yellow-500 p-6 rounded-lg shadow-lg">
+                <div class="flex items-start">
+                    <svg class="w-8 h-8 mr-3 text-yellow-600 dark:text-yellow-400 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M13.477 14.89A6 6 0 015.11 6.524l8.367 8.368zm1.414-1.414L6.524 5.11a6 6 0 018.367 8.367zM18 10a8 8 0 11-16 0 8 8 0 0116 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <div class="flex-1">
+                        <h3 class="text-lg font-bold text-yellow-800 dark:text-yellow-300 mb-2">Sega tiko ni mai lotu</h3>
+                        <div class="text-2xl font-bold text-center text-yellow-800 dark:text-yellow-300">{{ inactive_members_count }}</div>
+                        <p class="text-sm text-yellow-700 dark:text-yellow-400 mt-1">Sivi e 3 na vula, ra sega tu ni mai lotu</p>
+                        <a href="#inactive-section" class="inline-block mt-2 text-sm underline hover:no-underline">
+                            View List →
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Main Statistics Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 mb-8">
+            
+            <!-- Total Members -->
+            <div class="bg-gradient-to-br from-blue-500 to-blue-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold opacity-90">Lewenilotu</h3>
+                    <svg class="w-12 h-12 opacity-80" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 6a3 3 0 11-6 0 3 3 0 016 0zM17 6a3 3 0 11-6 0 3 3 0 016 0zM12.93 17c.046-.327.07-.66.07-1a6.97 6.97 0 00-1.5-4.33A5 5 0 0119 16v1h-6.07zM6 11a5 5 0 015 5v1H1v-1a5 5 0 015-5z"/>
+                    </svg>
+                </div>
+                <div class="text-4xl font-bold text-center">{{ total_members }}</div>
+                <div class="mt-2 text-sm opacity-90">
+                    <span class="mr-3">♂ Tagane= {{ male_count }}</span>
+                    <span>♀ Yalewa= {{ female_count }}</span>
+                </div>
+            </div>
+
+            <!-- Total Churches -->
+            <div class="bg-gradient-to-br from-green-500 to-green-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold opacity-90">Valenilotu</h3>
+                    <svg class="w-12 h-12 opacity-80" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4 4a2 2 0 012-2h8a2 2 0 012 2v12a1 1 0 110 2h-3a1 1 0 01-1-1v-2a1 1 0 00-1-1H9a1 1 0 00-1 1v2a1 1 0 01-1 1H4a1 1 0 110-2V4zm3 1h2v2H7V5zm2 4H7v2h2V9zm2-4h2v2h-2V5zm2 4h-2v2h2V9z" clip-rule="evenodd"/>
+                    </svg>
+                </div>
+                <div class="text-4xl font-bold text-center">{{ total_churches }}</div>
+                <div class="mt-2 text-sm opacity-90">Levu ni Veisoqosoqo</div>
+            </div>
+
+            <!-- Veitokani -->
+            <div class="bg-gradient-to-br from-orange-500 to-orange-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold opacity-90">Veitokani</h3>
+                    <svg class="w-12 h-12 opacity-80" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10.394 2.08a1 1 0 00-.788 0l-7 3a1 1 0 000 1.84L5.25 8.051a.999.999 0 01.356-.257l4-1.714a1 1 0 11.788 1.838L7.667 9.088l1.94.831a1 1 0 00.787 0l7-3a1 1 0 000-1.838l-7-3zM3.31 9.397L5 10.12v4.102a8.969 8.969 0 00-1.05-.174 1 1 0 01-.89-.89 11.115 11.115 0 01.25-3.762zM9.3 16.573A9.026 9.026 0 007 14.935v-3.957l1.818.78a3 3 0 002.364 0l5.508-2.361a11.026 11.026 0 01.25 3.762 1 1 0 01-.89.89 8.968 8.968 0 00-5.35 2.524 1 1 0 01-1.4 0zM6 18a1 1 0 001-1v-2.065a8.935 8.935 0 00-2-.712V17a1 1 0 001 1z"/>
+                    </svg>
+                </div>
+                <div class="text-4xl font-bold text-center">{{ total_veitokani }}</div>
+                <div class="mt-2 text-sm opacity-90">Levu ni Veitokani</div>
+            </div>            
+
+            <!-- Matasiga Levu -->
+            <div class="bg-gradient-to-br from-purple-500 to-purple-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold opacity-90">Matasiga Levu</h3>
+                    <svg class="w-12 h-12 opacity-80" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
+                    </svg>
+                </div>
+                <div class="text-4xl font-bold text-center">{{ total_matasiga_levu }}</div>
+                <div class="mt-2 text-sm opacity-90">Levu ni Matasiga Levu</div>
+            </div>
+
+            <!-- Matasiga -->
+            <div class="bg-gradient-to-br from-purple-500 to-purple-700 text-white rounded-xl p-6 shadow-lg hover:shadow-xl transition">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold opacity-90">Matasiga</h3>
+                    <svg class="w-12 h-12 opacity-80" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"/>
+                    </svg>
+                </div>
+                <div class="text-4xl font-bold text-center">{{ total_matasiga }}</div>
+                <div class="mt-2 text-sm opacity-90">Levu ni Matasiga</div>
+            </div>
+        </div>
+        
+        <!-- WIliwili ena loma ni Tabacakacaka -->
+        <div class="bg-cyan-100 dark:bg-gray-800 mb-12 rounded-xl shadow-lg p-6">
+            <h2 class="text-4xl font-bold text-blue-600 dark:text-white mb-6">Wiliwili ena loma ni Tabacakacaka</h2>
+            
+            <div class="grid mb-8">
+                <!-- Siga Dina -->
+                <div class="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ total_members }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Nai wiliwili kece ni lewenilotu vavakoso ena loma ni Tabacakacaka</div>
+                </div>                      
+            </div>
+
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Siga Dina -->
+                <div class="text-center p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ siga_dina_count }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Siga Dina</div>
+                </div>
+                
+                <!-- Siga Tuberi -->
+                <div class="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-green-600 dark:text-green-400">{{ siga_tuberi_count }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Siga Tuberi</div>
+                </div>
+                
+                <!-- Baptized -->
+                <div class="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-purple-600 dark:text-purple-400">{{ baptized_count }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Papitaiso</div>
+                </div>
+                
+                <!-- Married -->
+                <div class="text-center p-4 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-pink-600 dark:text-pink-400">{{ married_count }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vakamau</div>
+                </div>
+            </div>
+
+            <!-- TAVI VAKALOTU STATISTICS -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6 mt-12">
+                <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Wiliwili ni Tavi Vakalotu</h2>
+                
+                <!-- Category Totals -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+                    <div class="text-center p-4 bg-gradient-to-br from-indigo-50 to-indigo-100 dark:from-indigo-900/20 dark:to-indigo-800/20 rounded-lg border-2 border-indigo-200 dark:border-indigo-700">
+                        <div class="text-3xl font-bold text-indigo-600 dark:text-indigo-400">{{ talatala_total }}</div>
+                        <div class="text-sm text-gray-700 dark:text-gray-300 font-semibold mt-1">Talatala</div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-gradient-to-br from-blue-50 to-blue-100 dark:from-blue-900/20 dark:to-blue-800/20 rounded-lg border-2 border-blue-200 dark:border-blue-700">
+                        <div class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ vakatawa_total }}</div>
+                        <div class="text-sm text-gray-700 dark:text-gray-300 font-semibold mt-1">Vakatawa</div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-gradient-to-br from-teal-50 to-teal-100 dark:from-teal-900/20 dark:to-teal-800/20 rounded-lg border-2 border-teal-200 dark:border-teal-700">
+                        <div class="text-3xl font-bold text-teal-600 dark:text-teal-400">{{ dauvunau_total }}</div>
+                        <div class="text-sm text-gray-700 dark:text-gray-300 font-semibold mt-1">Dauvunau</div>
+                    </div>
+                    
+                    <div class="text-center p-4 bg-gradient-to-br from-cyan-50 to-cyan-100 dark:from-cyan-900/20 dark:to-cyan-800/20 rounded-lg border-2 border-cyan-200 dark:border-cyan-700">
+                        <div class="text-3xl font-bold text-cyan-600 dark:text-cyan-400">{{ tavi_vakalotu_stats.daucaka_masumasu|add:tavi_vakalotu_stats.leweni_vavakoso }}</div>
+                        <div class="text-sm text-gray-700 dark:text-gray-300 font-semibold mt-1">Other</div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown -->
+                <div class="space-y-3">
+                    
+                    <!-- Talatala Group -->
+                    <div class="p-4 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg border border-indigo-200 dark:border-indigo-700">
+                        <h3 class="font-bold text-indigo-900 dark:text-indigo-300 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Talatala ({{ talatala_total }})
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Vakacegu</span>
+                                <span class="px-2 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.talatala_vakacegu }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Yaco</span>
+                                <span class="px-2 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.talatala_yaco }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Vakatovolei</span>
+                                <span class="px-2 py-1 bg-indigo-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.talatala_vakatovolei }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Vakatawa Group -->
+                    <div class="p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-200 dark:border-blue-700">
+                        <h3 class="font-bold text-blue-900 dark:text-blue-300 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Vakatawa ({{ vakatawa_total }})
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-2">
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Vakacegu</span>
+                                <span class="px-2 py-1 bg-blue-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.vakatawa_vakacegu }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Yaco</span>
+                                <span class="px-2 py-1 bg-blue-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.vakatawa_yaco }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Cavuti</span>
+                                <span class="px-2 py-1 bg-blue-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.vakatawa_cavuti }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Vakatovolei</span>
+                                <span class="px-2 py-1 bg-blue-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.vakatawa_vakatovolei }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dauvunau Group -->
+                    <div class="p-4 bg-teal-50 dark:bg-teal-900/20 rounded-lg border border-teal-200 dark:border-teal-700">
+                        <h3 class="font-bold text-teal-900 dark:text-teal-300 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Dauvunau ({{ dauvunau_total }})
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2">
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Vakacegu</span>
+                                <span class="px-2 py-1 bg-teal-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.dauvunau_vakacegu }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Yaco</span>
+                                <span class="px-2 py-1 bg-teal-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.dauvunau_yaco }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Vakatovolei</span>
+                                <span class="px-2 py-1 bg-teal-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.dauvunau_vakatovolei }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Other Categories -->
+                    <div class="p-4 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg border border-cyan-200 dark:border-cyan-700">
+                        <h3 class="font-bold text-cyan-900 dark:text-cyan-300 mb-3 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                            </svg>
+                            Other Categories
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Daucaka Masumasu</span>
+                                <span class="px-2 py-1 bg-cyan-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.daucaka_masumasu }}</span>
+                            </div>
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">Leweni Vavakoso</span>
+                                <span class="px-2 py-1 bg-cyan-600 text-white text-xs font-bold rounded-full">{{ tavi_vakalotu_stats.leweni_vavakoso }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Age Distribution -->
+            <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
+                <h3 class="text-xl font-semibold text-blue-600 dark:text-white mb-4">Na i wasewase ni Veitabatamata</h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                        <div class="text-2xl font-bold text-yellow-600 dark:text-yellow-400">{{ children_count }}</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Gone (0-17)</div>
+                    </div>
+                    <div class="text-center p-3 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg">
+                        <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400">{{ youth_count }}</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Tamata bula (18-34)</div>
+                    </div>
+                    <div class="text-center p-3 bg-indigo-50 dark:bg-indigo-900/20 rounded-lg">
+                        <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">{{ adults_count }}</div>
+                        <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Qase (35+)</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Na tubu ni Wiliwili ni Lewenilotu -->
+        <div class="bg-gray-100 dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Na tubu ni Wiliwili ni Lewenilotu</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center p-4 bg-green-100 dark:bg-blue-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-blue-600 dark:text-blue-400">{{ new_members_this_month }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vula qo!</div>
+                </div>
+                
+                <div class="text-center p-4 bg-green-100 dark:bg-gray-700 rounded-lg">
+                    <div class="text-3xl font-bold text-gray-600 dark:text-gray-400">{{ new_members_last_month }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vula sa soti!</div>
+                </div>
+                
+                <div class="text-center p-4 bg-green-100 dark:bg-green-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-green-600 dark:text-green-400">{{ new_members_this_year }}</div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Yabaki qo!</div>
+                </div>
+                
+                <div class="text-center p-4 rounded-lg {% if growth_rate >= 0 %}bg-green-100 dark:bg-green-900/20{% else %}bg-red-50 dark:bg-red-900/20{% endif %}">
+                    <div class="text-3xl font-bold {% if growth_rate >= 0 %}text-green-600 dark:text-green-400{% else %}text-red-600 dark:text-red-400{% endif %}">
+                        {% if growth_rate > 0 %}+{% endif %}{{ growth_rate }}%
+                    </div>
+                    <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Na tubu ni wiliwili</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- >Na kena tawani na veiliutaki -->
+        <div class="bg-red-100 dark:bg-gray-800 rounded-xl shadow-lg p-6 mb-8">
+            <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Na kena tawani na veiliutaki, Nai Vakatawa, Na Tuirara, Vunivola kei na Dauniyau</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+                <div class="text-center p-4 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-green-600 dark:text-green-400">{{ churches_complete_leadership }}</div>
+                    <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Tawani kece tiko</div>
+                </div>
+                
+                <div class="text-center p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-red-600 dark:text-red-400">{{ churches_no_vakatawa_count }}</div>
+                    <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Sega tiko Nai Vakatawa</div>
+                </div>
+                
+                <div class="text-center p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-orange-600 dark:text-orange-400">{{ churches_no_tuirara_count }}</div>
+                    <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Sega tiko na Tuirara</div>
+                </div>
+                
+                <div class="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-yellow-600 dark:text-yellow-400">{{ churches_no_vunivola_count }}</div>
+                    <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Sega tiko na Vunivola</div>
+                </div>
+                
+                <div class="text-center p-4 bg-purple-50 dark:bg-purple-900/20 rounded-lg">
+                    <div class="text-3xl font-bold text-purple-600 dark:text-purple-400">{{ churches_no_dauniyau_count }}</div>
+                    <div class="text-xs text-gray-600 dark:text-gray-400 mt-1">Sega tiko na Dauniyau</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ko ira na Lewenilotu ka ra sa rawa ni tuberi me Siga Dina -->
+        <div id="siga-dina-section" class="bg-red-300 dark:bg-gray-800 mb-12 rounded-xl shadow-lg p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-blue-600 dark:text-white">
+                    Ko ira na Lewenilotu ka ra sa rawa ni tuberi me Siga Dina
+                </h2>
+                <span class="px-4 py-2 bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-300 rounded-full font-bold">
+                    {{ eligible_count }} Total
+                </span>
+            </div>
+
+            {% if eligible_count > 0 %}
+                <!-- By Church Breakdown -->
+                <div class="mb-6 p-4 bg-yellow-100 dark:bg-yellow-900/20 rounded-lg">
+                    <h3 class="font-semibold text-gray-900 dark:text-white mb-3">Veivalenilotu:</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                        {% for item in eligible_by_church %}
+                            <div class="flex items-center justify-between p-2 bg-white dark:bg-gray-700 rounded">
+                                <span class="text-sm text-gray-700 dark:text-gray-300">{{ item.valenilotu__valenilotu|truncatewords:3 }}</span>
+                                <span class="px-2 py-1 bg-red-600 text-white text-xs font-bold rounded-full">{{ item.count }}</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Member List -->
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                        <thead class="bg-gray-50 dark:bg-gray-700">
+                            <tr>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">#</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Yacana</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Valenilotu</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Yabaki</th>
+                                <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Date of Birth</th>
+                            </tr>
+                        </thead>
+                        <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                            {% for member in eligible_for_siga_dina %}
+                                <tr class="hover:bg-yellow-50 dark:hover:bg-yellow-900/20">
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                                        {{ eligible_for_siga_dina.start_index|add:forloop.counter0 }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <div class="flex items-center">
+                                            <div class="w-10 h-10 bg-red-100 dark:bg-red-900 rounded-full flex items-center justify-center mr-3">
+                                                <span class="text-red-600 dark:text-red-300 font-bold">
+                                                    {{ member.yaca_ni_vavakoso|first }}{{ member.yaca_ni_vuvale|first }}
+                                                </span>
+                                            </div>
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900 dark:text-white">
+                                                    {{ member.yaca_ni_vavakoso }} ({{ member.yaca_ni_vuvale }})
+                                                </div>
+                                                <div class="text-xs text-gray-500 dark:text-gray-400">
+                                                    {% if member.tagane_se_yalewa == 'Tgn' %}Male{% else %}Female{% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                                        {{ member.valenilotu.valenilotu|default:"—" }}
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap">
+                                        <span class="px-3 py-1 bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300 rounded-full text-sm font-semibold">
+                                            {{ member.age }} years
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                                        {{ member.date_of_birth|date:"d M Y" }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Pagination for Siga Dina -->
+                {% if eligible_for_siga_dina.has_other_pages %}
+                {% include 'components/pagination.html' with page_obj=eligible_for_siga_dina page_param='siga_dina_page' anchor='siga-dina-section' %}
+                {% endif %}
+
+                <!-- Action Button -->
+                <div class="mt-6 text-center">
+                    <a href="{% url 'admin:datahub_lewenilotu_changelist' %}?tutu_vakalotu=sigatuberi" 
+                    class="inline-block px-8 py-3 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-lg transition shadow-md">
+                        Manage in Admin →
+                    </a>
+                </div>
+            {% else %}
+                <div class="text-center py-8 text-gray-500 dark:text-gray-400">
+                    <svg class="w-16 h-16 mx-auto mb-4 opacity-50" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    <p class="text-lg">Era sa Siga Dina kece na lewenilotu yabaki 12 lako cake!</p>
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- TOP & LOW PERFORMING CHURCHES (ATTENDANCE) -->
+        {% if top_attendance_churches %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-green-600 dark:text-green-400 mb-4">🏆 Gumatua ena lotu e Valenilotu (>50%)</h2>
+                <div class="space-y-3">
+                    {% for item in top_attendance_churches %}
+                    <div class="flex items-center justify-between p-3 bg-green-50 dark:bg-green-900/20 rounded-lg">
+                        <div>
+                            <div class="font-semibold text-gray-900 dark:text-white">{{ item.church.valenilotu }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Tiko rawa: {{ item.avg_attendance }}/{{ item.total_members }}</div>
+                        </div>
+                        <span class="text-2xl font-bold text-green-600 dark:text-green-400">{{ item.percentage }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            {% if low_attendance_churches %}
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-orange-600 dark:text-orange-400 mb-4">⚠️ Lala jiko na Valenilotu (-50%)</h2>
+                <div class="space-y-3">
+                    {% for item in low_attendance_churches %}
+                    <div class="flex items-center justify-between p-3 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                        <div>
+                            <div class="font-semibold text-gray-900 dark:text-white">{{ item.church.valenilotu }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400">Tiko rawa: {{ item.avg_attendance }}/{{ item.total_members }}</div>
+                        </div>
+                        <span class="text-2xl font-bold text-orange-600 dark:text-orange-400">{{ item.percentage }}%</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+            
+        <!-- Two Column Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-8">
+            
+            <!-- Left Column (2/3) -->
+            <div class="lg:col-span-2 space-y-8">
+                
+                <!-- PASTORAL CARE NEEDS (WITH PAGINATION) -->
+                {% if members_needing_visits_count > 0 %}
+                <div id="pastoral-care-section" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-6">
+                        Pastoral Care Needs
+                        <span class="ml-3 px-3 py-1 bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300 rounded-full text-sm">
+                            {{ members_needing_visits_count }} members
+                        </span>
+                    </h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        {% for member in members_needing_visits %}
+                        <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <div>
+                                <div class="font-semibold text-gray-900 dark:text-white">{{ member.full_name }}</div>
+                                <div class="text-sm text-gray-600 dark:text-gray-400">{{ member.valenilotu.valenilotu }}</div>
+                            </div>
+                            <span class="px-3 py-1 bg-blue-600 text-white text-xs rounded-full">{{ member.get_veisiko_display }}</span>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <!-- Pagination for Pastoral Care -->
+                    {% if members_needing_visits.has_other_pages %}
+                    {% include 'components/pagination.html' with page_obj=members_needing_visits page_param='pastoral_page' anchor='pastoral-care-section' %}
+                    {% endif %}
+                </div>
+                {% endif %}
+
+                <!-- ENGAGEMENT SECTION -->
+                <div id="engagement-section" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Dikevi ni lewenilotu</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="text-center p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                            <div class="text-3xl font-bold text-orange-600 dark:text-orange-400">{{ members_no_veitokani_count }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Sega tiko nona Matasoqosoqo</div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <div class="text-3xl font-bold text-yellow-600 dark:text-yellow-400">{{ members_no_matasiga_count }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Sega tiko nona Matasiga</div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-red-50 dark:bg-red-900/20 rounded-lg">
+                            <div class="text-3xl font-bold text-red-600 dark:text-red-400">{{ members_no_role }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Sega tiko nona Tavi Vakalotu</div>
+                        </div>
+                    </div>
+
+                    <!-- INACTIVE MEMBERS TABLE (WITH PAGINATION) -->
+                    {% if inactive_members_count > 0 %}
+                    <div id="inactive-section" class="mt-6">
+                        <h3 class="text-xl font-bold text-blue-600 dark:text-white mb-4">Sa sivia e 3 na vula nona sega tiko ni lotu</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">#</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Name</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Church</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    {% for member in inactive_members %}
+                                    <tr class="hover:bg-gray-50 dark:hover:bg-gray-700">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                                            {{ inactive_members.start_index|add:forloop.counter0 }}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                            {{ member.full_name }}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                                            {{ member.valenilotu.valenilotu|default:"—" }}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination for Inactive Members -->
+                        {% if inactive_members.has_other_pages %}
+                        {% include 'components/pagination.html' with page_obj=inactive_members page_param='inactive_page' anchor='inactive-section' %}
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- BAPTISM SECTION (WITH PAGINATION) -->
+                <div id="baptism-section" class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Papitaiso kei na Vakamau</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                        <div class="text-center p-4 bg-orange-50 dark:bg-orange-900/20 rounded-lg">
+                            <div class="text-3xl font-bold text-orange-600 dark:text-orange-400">{{ unbaptized_adults_count }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Sa qase ka se bera ni Papitaiso</div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg">
+                            <div class="text-3xl font-bold text-yellow-600 dark:text-yellow-400">{{ ready_for_baptism_count }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Vakarau me Papitaiso (7-12yrs)</div>
+                        </div>
+                        
+                        <div class="text-center p-4 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                            <div class="text-3xl font-bold text-pink-600 dark:text-pink-400">{{ unmarried_adults }}</div>
+                            <div class="text-sm text-gray-600 dark:text-gray-400 mt-1">Sa qase bera ni Vakamau (25+)</div>
+                        </div>
+                    </div>
+
+                    <!-- UNBAPTIZED ADULTS TABLE (WITH PAGINATION) -->
+                    {% if unbaptized_adults_count > 0 %}
+                    <div class="mt-6">
+                        <h3 class="text-xl font-bold text-blue-600 dark:text-white mb-4">Ira sa qase ka se bera ni Papitaiso</h3>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+                                <thead class="bg-gray-50 dark:bg-gray-700">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">#</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Yacana</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Valenilotu</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 dark:text-gray-300 uppercase">Yabaki</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700">
+                                    {% for member in unbaptized_adults %}
+                                    <tr class="hover:bg-orange-50 dark:hover:bg-orange-900/20">
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 dark:text-gray-400">
+                                            {{ unbaptized_adults.start_index|add:forloop.counter0 }}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900 dark:text-white">
+                                            {{ member.full_name }}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                                            {{ member.valenilotu.valenilotu|default:"—" }}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600 dark:text-gray-400">
+                                            {{ member.age|default:"—" }} years
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+
+                        <!-- Pagination for Unbaptized Adults -->
+                        {% if unbaptized_adults.has_other_pages %}
+                        {% include 'components/pagination.html' with page_obj=unbaptized_adults page_param='unbaptized_page' anchor='baptism-section' %}
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- Top Churches by Membership -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Tuvatuva ni Valenilotu</h2>
+                    
+                    <div class="space-y-3">
+                        {% for church in churches_with_counts %}
+                            <div class="flex items-center justify-between p-4 bg-gray-50 dark:bg-gray-700 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-600 transition">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-10 h-10 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center">
+                                        <span class="text-blue-600 dark:text-blue-300 font-bold">{{ forloop.counter }}</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-semibold text-gray-900 dark:text-white">{{ church.valenilotu }}</div>
+                                        <div class="text-sm text-gray-600 dark:text-gray-400">{{ church.address|default:"—" }}</div>
+                                    </div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="text-2xl font-bold text-blue-600 dark:text-blue-400">{{ church.member_count }}</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">lewenilotu</div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+
+            </div>
+
+            <!-- Right Column (1/3) -->
+            <div class="space-y-8">
+                
+                <!-- Quick Stats -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">So nai Tukutuku Totolo</h2>
+                    
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Special Skills</span>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white">{{ members_with_skills }}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Wiliwili ni Attendance (-30 Siga)</span>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white">{{ recent_attendance }}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            <span class="text-sm text-gray-600 dark:text-gray-400">Average ni Attendance ena veivula</span>
+                            <span class="text-lg font-bold text-gray-900 dark:text-white">{{ avg_monthly_attendance }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ministry Participation -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Wiliwili ni Veimatasoqosoqo</h2>
+                    
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between p-3 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Sunday School</span>
+                            <span class="px-3 py-1 bg-cyan-600 text-white text-sm font-bold rounded-full">{{ wilivola_members }}</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-cyan-50 dark:bg-cyan-900/20 rounded-lg">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Mataveitokani</span>
+                            <span class="px-3 py-1 bg-cyan-600 text-white text-sm font-bold rounded-full">{{ myf_members }}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-teal-50 dark:bg-teal-900/20 rounded-lg">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Junior MYF</span>
+                            <span class="px-3 py-1 bg-teal-600 text-white text-sm font-bold rounded-full">{{ jmyf_members }}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Soqosoqo ni Turaga</span>
+                            <span class="px-3 py-1 bg-blue-600 text-white text-sm font-bold rounded-full">{{ turaga_members }}</span>
+                        </div>
+                        
+                        <div class="flex items-center justify-between p-3 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                            <span class="text-sm text-gray-700 dark:text-gray-300">Soqosoqo ni Marama</span>
+                            <span class="px-3 py-1 bg-pink-600 text-white text-sm font-bold rounded-full">{{ marama_members }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Top Matasiga -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Top Matasiga</h2>
+                    
+                    <div class="space-y-3">
+                        {% for matasiga in matasiga_with_counts %}
+                            <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                <div class="flex-1">
+                                    <div class="font-medium text-gray-900 dark:text-white text-sm">{{ matasiga.matasiga }}</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">{{ matasiga.valenilotu.valenilotu|default:"—" }}</div>
+                                </div>
+                                <span class="px-3 py-1 bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300 rounded-full text-sm font-semibold">
+                                    {{ matasiga.member_count }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Top Veitokani -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Top Veitokani</h2>
+                    
+                    <div class="space-y-3">
+                        {% for veitokani in veitokani_with_counts %}
+                            <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                <div class="flex-1">
+                                    <div class="font-medium text-gray-900 dark:text-white text-sm">{{ veitokani.veitokani }}</div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">{{ veitokani.valenilotu.valenilotu|default:"—" }}</div>
+                                </div>
+                                <span class="px-3 py-1 bg-orange-100 text-orange-800 dark:bg-orange-900 dark:text-orange-300 rounded-full text-sm font-semibold">
+                                    {{ veitokani.member_count }}
+                                </span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Upcoming Birthdays -->
+                {% if upcoming_birthdays %}
+                    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Upcoming Birthdays</h2>
+                        
+                        <div class="space-y-3">
+                            {% for bday in upcoming_birthdays %}
+                                <div class="flex items-center justify-between p-3 bg-pink-50 dark:bg-pink-900/20 rounded-lg">
+                                    <div class="flex-1">
+                                        <div class="font-medium text-gray-900 dark:text-white text-sm">
+                                            {{ bday.member.yaca_ni_vavakoso }} {{ bday.member.yaca_ni_vuvale }}
+                                        </div>
+                                        <div class="text-xs text-gray-500 dark:text-gray-400">
+                                            {{ bday.date|date:"M d" }} • Turns {{ bday.age }}
+                                        </div>
+                                    </div>
+                                    <span class="px-2 py-1 bg-pink-600 text-white rounded-full text-xs font-semibold">
+                                        {% if bday.days_until == 0 %}Today!
+                                        {% elif bday.days_until == 1 %}Tomorrow
+                                        {% else %}{{ bday.days_until }}d{% endif %}
+                                    </span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
+                <!-- Recent Members -->
+                <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-4">Recently Added</h2>
+                    
+                    <div class="space-y-3">
+                        {% for member in recent_members %}
+                            <div class="flex items-center gap-3 p-3 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                                <div class="w-10 h-10 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
+                                    <span class="text-green-600 dark:text-green-300 font-bold text-sm">
+                                        {{ member.yaca_ni_vavakoso|first }}{{ member.yaca_ni_vuvale|first }}
+                                    </span>
+                                </div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="font-medium text-gray-900 dark:text-white text-sm truncate">
+                                        {{ member.yaca_ni_vavakoso }} {{ member.yaca_ni_vuvale }}
+                                    </div>
+                                    <div class="text-xs text-gray-500 dark:text-gray-400">
+                                        {{ member.created_at|date:"M d, Y" }}
+                                    </div>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Scroll to section script -->
+<script>
+function scrollToSection(sectionId) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+        element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+</script>
+{% endblock %}

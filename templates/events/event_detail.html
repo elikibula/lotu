@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mx-auto px-4 pt-20 md:pt-24 lg:pt-28">
+  <h1 class="text-4xl font-bold mb-4">{{ event.title }}</h1>
+  
+  <div class="text-gray-600 dark:text-gray-400 mb-8">
+    {% if event.start %}
+      <p><strong>Date:</strong> {{ event.start|date:"l, d F Y" }}</p>
+    {% endif %}
+    {% if event.end %}
+      <p><strong>Ends:</strong> {{ event.end|date:"l, d F Y" }}</p>
+    {% endif %}
+    {% if event.location %}
+      <p><strong>Location:</strong> {{ event.location }}</p>
+    {% endif %}
+  </div>
+
+  <div class="prose dark:prose-invert max-w-none">
+    {{ event.description|safe }}
+  </div>
+
+  <div class="mt-10">
+    <a href="{% url 'calendar' %}" class="text-blue-600 hover:underline">
+      ← Back to Calendar
+    </a>
+  </div>
+</div>
+{% endblock %}

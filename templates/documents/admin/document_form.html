@@ -1,0 +1,271 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ form_title }}{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-300 dark:bg-gray-900 pt-16">
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+
+        <!-- Section Title Start -->
+        <div
+            x-data="{ 
+            sectionTitle: `Upload Documents`, 
+            sectionTitleText: `Vakasokumuni ni Documents ni Tabacakacaka ko Kalabu.` 
+            }">
+
+            <div class="animate_top bb ze rj ki xn vq mb-10">
+            <h2 x-text="sectionTitle" class="text-blue-600 fk vj pr kk wm on/5 gq/2 bb _b"></h2>
+            <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+            </div>
+
+        </div>
+        <!-- Section Title End -->
+        
+        <!-- Header -->
+        <div class="mb-8">
+            <div class="flex items-center gap-4 mb-4">
+                <a href="{% url 'documents:admin_document_list' %}" class="p-2 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-lg transition">
+                    <svg class="w-6 h-6 text-gray-600 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+                    </svg>
+                </a>
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-900 dark:text-white">{{ form_title }}</h1>
+                    <p class="text-gray-600 dark:text-gray-400">Fill in the details below to upload or update your document</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Messages -->
+        {% if messages %}
+        <div class="mb-6 space-y-2">
+            {% for message in messages %}
+            <div class="alert alert-{{ message.tags }}">
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                    {% if message.tags == 'success' %}
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    {% else %}
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                    {% endif %}
+                </svg>
+                <div>{{ message }}</div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Form -->
+        <form method="post" enctype="multipart/form-data" class="space-y-8">
+            {% csrf_token %}
+
+            <!-- Basic Information Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/>
+                    </svg>
+                    Basic Information
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Title -->
+                    <div class="form-group">
+                        <label for="{{ form.title.id_for_label }}" class="form-label required">
+                            Document Title
+                        </label>
+                        {{ form.title }}
+                        {% if form.title.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.title.errors }}
+                        </div>
+                        {% endif %}
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            Choose a clear, descriptive title for your document
+                        </p>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label for="{{ form.category.id_for_label }}" class="form-label">
+                            Category
+                        </label>
+                        {{ form.category }}
+                        {% if form.category.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.category.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label for="{{ form.description.id_for_label }}" class="form-label">
+                            Description
+                        </label>
+                        {{ form.description }}
+                        {% if form.description.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.description.errors }}
+                        </div>
+                        {% endif %}
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            Provide a brief description of what this document contains
+                        </p>
+                    </div>
+
+                    <!-- Tags -->
+                    <div class="form-group">
+                        <label for="{{ form.tags.id_for_label }}" class="form-label">
+                            Tags
+                        </label>
+                        {{ form.tags }}
+                        {% if form.tags.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.tags.errors }}
+                        </div>
+                        {% endif %}
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            {{ form.tags.help_text }}
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- File Upload Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM6.293 6.707a1 1 0 010-1.414l3-3a1 1 0 011.414 0l3 3a1 1 0 01-1.414 1.414L11 5.414V13a1 1 0 11-2 0V5.414L7.707 6.707a1 1 0 01-1.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    File Upload
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Main File -->
+                    <div class="form-group">
+                        <label for="{{ form.file.id_for_label }}" class="form-label required">
+                            Document File
+                        </label>
+                        
+                        <div class="mt-2 flex justify-center px-6 pt-5 pb-6 border-2 border-gray-300 border-dashed rounded-lg hover:border-blue-500 transition">
+                            <div class="space-y-2 text-center">
+                                <svg class="mx-auto h-12 w-12 text-gray-400" stroke="currentColor" fill="none" viewBox="0 0 48 48">
+                                    <path d="M28 8H12a4 4 0 00-4 4v20m32-12v8m0 0v8a4 4 0 01-4 4H12a4 4 0 01-4-4v-4m32-4l-3.172-3.172a4 4 0 00-5.656 0L28 28M8 32l9.172-9.172a4 4 0 015.656 0L28 28m0 0l4 4m4-24h8m-4-4v8m-12 4h.02" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                {{ form.file }}
+                            </div>
+                        </div>
+                        
+                        {% if form.instance.file %}
+                        <div class="mt-4 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg">
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Current file:</p>
+                            <div class="flex items-center gap-3">
+                                <i class="fas {{ form.instance.get_icon_class }} text-2xl"></i>
+                                <div>
+                                    <p class="font-semibold text-gray-900 dark:text-white">{{ form.instance.file.name }}</p>
+                                    <p class="text-sm text-gray-600 dark:text-gray-400">{{ form.instance.get_file_size_display }}</p>
+                                </div>
+                            </div>
+                        </div>
+                        {% endif %}
+                        
+                        {% if form.file.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.file.errors }}
+                        </div>
+                        {% endif %}
+                        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
+                            {{ form.file.help_text }}
+                        </p>
+                    </div>
+
+                    <!-- Thumbnail -->
+                    <div class="form-group">
+                        <label for="{{ form.thumbnail.id_for_label }}" class="form-label">
+                            Thumbnail (Optional)
+                        </label>
+                        {{ form.thumbnail }}
+                        {% if form.instance.thumbnail %}
+                        <div class="mt-4">
+                            <p class="text-sm text-gray-600 dark:text-gray-400 mb-2">Current thumbnail:</p>
+                            <img src="{{ form.instance.thumbnail.url }}" alt="Thumbnail" class="w-32 h-32 object-cover rounded-lg shadow-md">
+                        </div>
+                        {% endif %}
+                        {% if form.thumbnail.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.thumbnail.errors }}
+                        </div>
+                        {% endif %}
+                        <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">
+                            Upload a custom thumbnail image for better preview
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Card -->
+            <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <h2 class="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
+                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+                    </svg>
+                    Settings & Visibility
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Status -->
+                    <div class="form-group">
+                        <label for="{{ form.status.id_for_label }}" class="form-label required">
+                            Status
+                        </label>
+                        {{ form.status }}
+                        {% if form.status.errors %}
+                        <div class="mt-2 text-sm text-red-600 dark:text-red-400">
+                            {{ form.status.errors }}
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Publishing Options -->
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-3 p-4 bg-gray-50 dark:bg-gray-700 rounded-lg">
+                            {{ form.is_public }}
+                            <label for="{{ form.is_public.id_for_label }}" class="text-sm font-medium text-gray-900 dark:text-white cursor-pointer">
+                                Make this document public (visible to everyone)
+                            </label>
+                        </div>
+
+                        <div class="flex items-center gap-3 p-4 bg-yellow-50 dark:bg-yellow-900/20 rounded-lg border-2 border-yellow-200 dark:border-yellow-700">
+                            {{ form.is_featured }}
+                            <label for="{{ form.is_featured.id_for_label }}" class="text-sm font-medium text-gray-900 dark:text-white cursor-pointer">
+                                Feature this document on the homepage
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex items-center justify-between bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
+                <a href="{% url 'documents:admin_document_list' %}" class="btn btn-outline">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn btn-primary btn-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    {{ submit_text }}
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Font Awesome for Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+{% endblock %}
