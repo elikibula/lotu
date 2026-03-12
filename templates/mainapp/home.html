@@ -7,12 +7,12 @@
 <!-- ===== Hero Start ===== -->
 <section class="gj do ir hj sp jr i pg bg-gray-100">
       <!-- Hero Images -->
-      <div class="xc fn zd/2 2xl:ud-w-187.5 bd 2xl:ud-h-171.5 h q r">        
+      <div class="xc fn zd/2 2xl:ud-w-187.5 bd 2xl:ud-h-171.5 h q r">
         <img src="{% static 'images/shape-04.svg' %}" alt="shape" class="h q r" />
         <img src="{% static 'images/home.png' %}" alt="Talatala" class="h q r ua" />
-        <img 
-            src="{% static 'images/Logo.png' %}" 
-            alt="Logo" 
+        <img
+            src="{% static 'images/Logo.png' %}"
+            alt="Logo"
             class="h q r ua animate-[spin_12s_linear_infinite_reverse] hover:scale-110 transition-transform"
           />
       </div>
@@ -32,7 +32,7 @@
             <div class="tc tf yo zf mb">
               <a href="/calendar" class="px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition shadow-lg inline-flex items-center justify-center gap-2">
                 Tuvatuva ni Tabacakacaka (Vei-Vula)
-              </a>            
+              </a>
               <a href="/documents" class="px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-indigo-700 transition shadow-lg inline-flex items-center justify-center gap-2">
                 Na vei Vola eso (Download)
               </a>
@@ -46,19 +46,21 @@
 
 <section class="events-section py-4 bg-gray-300">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center max-w-3xl mx-auto mb-4 animate-fade-in-up">
-      <h2 class="text-4xl md:text-5xl font-bold mb-6 text-blue-600">
-        <span class="text-blue-600">
-          Tuvatuva ni Tabacakacaka
-        </span>
-      </h2>
-      <p class="text-lg text-gray-600 dark:text-gray-300">
-        Na i tuvatuva ni Tabacakacaka ena veisiga ni mataka. 
-      </p>
-    </div>
+
+     <!-- Section Title Start -->
+      <div
+        x-data="{
+          sectionTitle: `Tuvatuva ni Tabacakacaka`,
+          sectionTitleText: `Na i tuvatuva ni Tabacakacaka ena veisiga ni mataka.`
+        }">
+        <div class="animate_top bb ze rj ki xn vq mb-12 pt-12">
+          <h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b text-blue-600"></h2>
+          <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+        </div>
+      </div>
 
     {% if upcoming_events %}
-        <div class="events-grid">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {% for event in upcoming_events %}
             <div class="event-card">
                 <div class="event-header">
@@ -78,7 +80,7 @@
                         {% endif %}
                     </div>
                 </div>
-                
+
                 <div class="event-body">
                     {% if event.location %}
                     <div class="event-location">
@@ -86,13 +88,13 @@
                         <span>{{ event.location }}</span>
                     </div>
                     {% endif %}
-                    
+
                     {% if event.description %}
                     <div class="event-description">
                         {{ event.description|truncatewords:20 }}
                     </div>
-                    {% endif %}                         
-                    
+                    {% endif %}
+
                 </div>
             </div>
             {% endfor %}
@@ -110,16 +112,19 @@
     <!-- ===== Counter Section Start ===== -->
      <!-- Section Header -->
 <section class="py-4 bg-red-100">
-  <div class="text-center max-w-3xl mx-auto mb-4 animate-fade-in-up">
-    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-blue-600">
-      <span class="text-blue-600">
-        Wiliwili ni Tabacakacaka
-      </span>
-    </h2>
-    <p class="text-lg text-gray-600 dark:text-gray-300">
-      Na i wiliwili ni Vavakoso ena loma ni Tabacakacaka
-    </p>
-  </div>     
+
+    <!-- Section Title Start -->
+      <div
+        x-data="{
+          sectionTitle: `Wiliwili ni Tabacakacaka`,
+          sectionTitleText: ` Na i wiliwili ni Vavakoso ena loma ni Tabacakacaka.`
+        }">
+        <div class="animate_top bb ze rj ki xn vq mb-12 pt-12">
+          <h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b text-blue-600"></h2>
+          <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+        </div>
+      </div>
+
   <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
     <div class="max-w-6xl mx-auto">
       <!-- Stats container with glass effect -->
@@ -127,9 +132,9 @@
         <!-- Decorative elements -->
         <div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
         <div class="absolute bottom-0 left-0 w-80 h-80 bg-purple-400/10 rounded-full blur-3xl"></div>
-        
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative z-10">
-          
+
           <!-- Counter Card 1 -->
           <div class="counter-card group text-center bg-white/95 dark:bg-gray-800/95 backdrop-blur-sm rounded-2xl p-8 transform hover:-translate-y-2 transition-all duration-300 hover:shadow-2xl">
             <div class="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center text-4xl transform group-hover:rotate-6 group-hover:scale-110 transition-all duration-300 shadow-lg">
@@ -179,40 +184,40 @@
 <!-- ===== Latest News / Tukutuku ===== -->
 <section class="py-20 bg-gradient-to-b from-white to-gray-300">
   <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-    
-    <!-- Section Header -->
-    <div class="text-center max-w-3xl mx-auto mb-16 animate-fade-in-up">
-      <h2 class="text-4xl md:text-5xl font-bold mb-6">
-        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-blue-400 dark:to-indigo-400 bg-clip-text text-transparent">
-          News ni Tabacakacaka
-        </span>
-      </h2>
-      <p class="text-lg text-gray-600 dark:text-gray-300">
-        Na vei tukutuku se News kaburaki mai na veitabani were ena loma ni Tabacakacaka ko Kalabu.
-      </p>
-    </div>
 
+    <!-- Section Title Start -->
+      <div
+        x-data="{
+          sectionTitle: `News ni Tabacakacaka`,
+          sectionTitleText: `Na vei tukutuku se News kaburaki mai na veitabani were ena loma ni Tabacakacaka ko Kalabu.`
+        }">
+        <div class="animate_top bb ze rj ki xn vq mb-12">
+          <h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b text-blue-600"></h2>
+          <p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p>
+        </div>
+      </div>
+  <!-- Section Title End -->
     <!-- News Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
       {% for news in latest_news %}
         <!-- News Card -->
         <article class="group bg-white dark:bg-gray-800 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 transform hover:-translate-y-2 animate-fade-in-up" style="animation-delay: {{ forloop.counter0|add:1 }}00ms">
-          
+
           <!-- Image -->
           <div class="relative overflow-hidden aspect-video">
             {% if news.cover_image %}
-              <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
-                   src="{{ news.cover_image.url }}" 
+              <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                   src="{{ news.cover_image.url }}"
                    alt="{{ news.title }}" />
             {% else %}
-              <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700" 
-                   src="{% static 'images/blog-01.png' %}" 
+              <img class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                   src="{% static 'images/blog-01.png' %}"
                    alt="Default News" />
             {% endif %}
-            
+
             <!-- Gradient overlay -->
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-            
+
             <!-- Floating badge -->
             {% if news.news_type %}
               <div class="absolute top-4 right-4 px-3 py-1.5 rounded-full text-xs font-bold backdrop-blur-md
@@ -224,7 +229,7 @@
             {% endif %}
 
             <!-- Read more button on hover -->
-            <a href="{{ news.get_absolute_url }}" 
+            <a href="{{ news.get_absolute_url }}"
                class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
               <span class="px-6 py-3 bg-white text-gray-900 font-bold rounded-full transform scale-75 group-hover:scale-100 transition-transform duration-300 shadow-xl">
                 Wilika mada →
@@ -273,7 +278,7 @@
     <!-- View All Button -->
     {% if latest_news %}
       <div class="text-center animate-fade-in-up" style="animation-delay: 400ms">
-        <a href="/news" 
+        <a href="/news"
            class="inline-flex items-center gap-2 px-10 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-bold rounded-2xl hover:shadow-2xl hover:shadow-blue-500/50 transition-all duration-300 transform hover:scale-105">
           Wilika kece tale eso
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -290,9 +295,9 @@
 <div class="container mx-auto px-4 pt-12 md:pt-12 lg:pt-12 pb-12">
   <!-- Section Title Start -->
   <div
-    x-data="{ 
-      sectionTitle: `Nai Vola me nomu`, 
-      sectionTitleText: `Na i vola ka rawa ni vukea na nomu Lotu kei na nomu kila ka ena loma ni Lotu.` 
+    x-data="{
+      sectionTitle: `Nai Vola me nomu`,
+      sectionTitleText: `Na i vola ka rawa ni vukea na nomu Lotu kei na nomu kila ka ena loma ni Lotu.`
     }">
     <div class="animate_top bb ze rj ki xn vq">
       <h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b text-blue-600"></h2>
@@ -335,8 +340,8 @@
                 {{ document.category.name|default:"—" }}
               </td>
               <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                <a href="{{ document.file.url }}" 
-                   download 
+                <a href="{{ document.file.url }}"
+                   download
                    class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded transition">
                   Download
                 </a>
@@ -368,7 +373,7 @@
               Me qai sobuti kemuni na nona vakacegu kei na loloma na Kalou levu ko Jiova.
             </h2>
             <p class="lk">
-              Vinaka saka vakalevu na veisiko saka tiko mai ena loma ni vatavata ni Tabacakacaka ko Kalabu oqo. Keimami a nuitaka ni ko ni taleitaka 
+              Vinaka saka vakalevu na veisiko saka tiko mai ena loma ni vatavata ni Tabacakacaka ko Kalabu oqo. Keimami a nuitaka ni ko ni taleitaka
               na irova na vo vei drauni pepa ni vatavata oqo.
             </p>
           </div>
@@ -377,7 +382,7 @@
                 Tuvatuva ni Tabacakacaka (Vei-Vula)
               </a>
           </div>
-          
+
         </div>
       </div>
     </section>
@@ -403,7 +408,7 @@
 </div>
 
 <style>
-              
+
         /* ===== Counter Section ===== */
         .counter-section {
             width: 100%;
@@ -595,6 +600,154 @@
         .counter-container {
             position: relative;
         }
+
+
+        * EVENTS HOMEPAGE CARDS */
+
+        .events-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-header h2 {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .view-all-link {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .view-all-link:hover {
+            color: #764ba2;
+        }
+
+        .events-grid {
+            display: flex;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .event-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+        }
+
+        .event-date {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .event-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .event-card h3 a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .event-time {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .event-body {
+            padding: 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .event-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .event-description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .event-footer {
+            padding-top: 15px;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .view-details-btn {
+            display: inline-block;
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .view-details-btn:hover {
+            color: #764ba2;
+        }
+
+        .no-events {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .no-events-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .events-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+
+
     </style>
 
 <script>

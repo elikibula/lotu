@@ -6,12 +6,12 @@
 {% block content %}
 <section class="ji gp uq bg-blue-100">
     <div class="container mx-auto bg-blue-100 px-4 pt-20 md:pt-24 lg:pt-12">
-        
+
         <!-- Section Title Start -->
         <div
-            x-data="{ 
-            sectionTitle: `Attendance Dashboard`, 
-            sectionTitleText: `Vakasokumuni ni ripote ni attendance ni Tabacakacaka ko Kalabu.` 
+            x-data="{
+            sectionTitle: `Attendance Dashboard`,
+            sectionTitleText: `Vakasokumuni ni ripote ni attendance ni Tabacakacaka ko Kalabu.`
             }">
 
             <div class="animate_top bb ze rj ki xn vq">
@@ -32,8 +32,8 @@
                             <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-11a1 1 0 10-2 0v2H7a1 1 0 100 2h2v2a1 1 0 102 0v-2h2a1 1 0 100-2h-2V7z" clip-rule="evenodd"/>
                         </svg>
                         <div>
-                            <div class="text-2xl font-bold">New Session</div>
-                            <div class="text-sm opacity-90">Take attendance</div>
+                            <div class="text-2xl font-bold">Soqoni Vakalotu +</div>
+                            <div class="text-sm opacity-90">Tauri attendance</div>
                         </div>
                     </div>
                 </a>
@@ -66,7 +66,7 @@
             <!-- Recent Sessions -->
             <div class="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6">
                 <h2 class="text-2xl font-bold text-blue-600 dark:text-white mb-6">Na vei Soqoni era tauri Attendance rawa</h2>
-                
+
                 {% if recent_sessions %}
                     <div class="overflow-x-auto">
                         <table class="min-w-full divide-y divide-gray-200 dark:divide-gray-700">

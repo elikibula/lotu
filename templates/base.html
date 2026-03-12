@@ -3,26 +3,52 @@
 <html lang="en">
 
 <head>
+  <!-- Essential Meta Tags -->
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tabacakacaka ko Kalabu</title>
-  <link rel="icon" href="{% static 'images/favicon.ico' %}">
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Tabacakacaka ko Kalabu - Na nodra i vatavata na lotu Wesele ena loma ni Tabacakacaka ko Kalabu ena Wasewase ko Naitasiri." />
+  <meta name="keywords" content="Kalabu Methodist Circuit, Tabacakacaka ko Kalabu, Methodist Church, Fiji Methodist, Kalabu Church, Kalabu" />
+  <meta name="author" content="Tabacakacaka ko Kalabu" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Media Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tabacakacaka ko Kalabu - Kalabu Methodist Circuit" />
+  <meta property="og:description" content="Welcome to the Tabacakacaka ko Kalabu official website." />
+  <meta property="og:image" content="{% static 'images/og-image.jpg' %}" />
+  <meta property="og:url" content="{{ request.build_absolute_uri }}" />
+
+  <!-- Title -->
+  <title>Tabacakacaka ko Kalabu - Kalabu Methodist Circuit</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}" />
+  <link rel="apple-touch-icon" href="{% static 'images/apple-touch-icon.png' %}" />
+
+  <!-- Preconnect for Performance -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  
-  <link href="{% static 'css/style.css' %}" rel="stylesheet">
- 
 
-  <!--Full Calendar V6-->
-  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script> 
-  <!--End Full Calendar-->
+  <!-- FullCalendar CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet" />
 
- <!-- Google Fonts (Optional but recommended) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-  
+  <!-- Custom Styles -->
+  <link href="{% static 'css/style.css' %}" rel="stylesheet" />
+
+  <!-- FullCalendar JS (defer for better performance) -->
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js" defer></script>
+
 </head>
 
 <body x-data="{ page: '{{ active_page|default:'home' }}', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
@@ -30,76 +56,143 @@
          darkMode = JSON.parse(localStorage.getItem('darkMode'));
          $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
   :class="{'b eh': darkMode === true}">
-  
-  <!-- ===== Header Start ===== -->
 
-  <header class="g s r vd ya cj" :class="{ 'hh sm _k dj bl ll' : stickyMenu }"
-    @scroll.window="stickyMenu = (window.pageYOffset > 20) ? true : false">
-    <div class="bb ze ki xn 2xl:ud-px-0 oo wf yf i">
-      <div class="vd to/4 tc wf yf">
-        <a href="index.html">
-          <img class="om" src="{% static 'images/logo-dark.png'%}" alt="Logo Light" />
-          <img class="xc nm" src="{% static 'images/logo-dark.png'%}" alt="Logo Dark" />
-        </a>
-                  
-        <!-- Hamburger Toggle BTN -->
+<!-- ===== Header Start ===== -->
+<header class="g s r vd ya cj" :class="{ 'hh sm _k dj bl ll' : stickyMenu }"
+  @scroll.window="stickyMenu = (window.pageYOffset > 20) ? true : false">
+  <div class="bb ze ki xn 2xl:ud-px-0 oo wf yf i">
+    <div class="vd to/4 tc wf yf">
+      <a href="/">
+        <img class="om" src="{% static 'images/logo-dark.png'%}" alt="Logo Light" />
+        <img class="xc nm" src="{% static 'images/logo-dark.png'%}" alt="Logo Dark" />
+      </a>
+    </div>
+    <div class="w-full" x-data="{ navigationOpen: false, activeDropdown: null }">
+      <!-- Mobile Menu Toggle Button -->
+      <button
+        @click="navigationOpen = !navigationOpen"
+        class="lg:hidden fixed top-4 right-4 z-50 p-2 rounded-lg bg-blue-600 text-white shadow-lg hover:bg-blue-700 transition"
+        aria-label="Toggle navigation menu"
+      >
+        <svg
+          x-show="!navigationOpen"
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg
+          x-show="navigationOpen"
+          class="w-6 h-6"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
 
-        <button class="po rc" @click="navigationOpen = !navigationOpen">
-          <span class="rc i pf re pd">
-            <span class="du-block h q vd yc">
-              <span class="rc i r s eh um tg te rd eb ml jl dl" :class="{ 'ue el': !navigationOpen }"></span>
-              <span class="rc i r s eh um tg te rd eb ml jl fl" :class="{ 'ue qr': !navigationOpen }"></span>
-              <span class="rc i r s eh um tg te rd eb ml jl gl" :class="{ 'ue hl': !navigationOpen }"></span>
-            </span>
-            <span class="du-block h q vd yc lf">
-              <span class="rc eh um tg ml jl el h na r ve yc" :class="{ 'sd dl': !navigationOpen }"></span>
-              <span class="rc eh um tg ml jl qr h s pa vd rd" :class="{ 'sd rr': !navigationOpen }"></span>
-            </span>
-          </span>
-        </button>
-      </div>
-      <div class="vd wo/4 sd qo f ho oo wf yf" :class="{ 'd hh rm sr td ud qg ug jc yh': navigationOpen }">
-             
-        <nav>
-          <ul class="tc _o sf yo cg ep text-gray-800">
+      <!-- Navigation Container -->
+      <nav
+        class="fixed lg:relative inset-0 lg:inset-auto dark:bg-gray-900 lg:bg-transparent z-40 transition-transform duration-300"
+        :class="{
+          'translate-x-0': navigationOpen,
+          '-translate-x-full lg:translate-x-0': !navigationOpen
+        }"
+      >
+        <!-- Overlay for mobile -->
+        <div
+          x-show="navigationOpen"
+          @click="navigationOpen = false"
+          class="lg:hidden fixed inset-0 bg-black/50 -z-10"
+          x-transition:enter="transition-opacity ease-out duration-300"
+          x-transition:enter-start="opacity-0"
+          x-transition:enter-end="opacity-100"
+          x-transition:leave="transition-opacity ease-in duration-200"
+          x-transition:leave-start="opacity-100"
+          x-transition:leave-end="opacity-0"
+        ></div>
 
-            <li><a href="/" class="xl" :class="{ 'mk': page === 'home' }">Home</a></li>
+        <!-- Menu Container -->
+        <div class="h-full lg:h-auto overflow-y-auto lg:overflow-visible bg-white lg:bg-transparent dark:bg-gray-900 lg:dark:bg-transparent shadow-xl lg:shadow-none w-80 lg:w-auto p-6 lg:p-0">
 
+          <!-- Logo/Header for Mobile -->
+          <div class="lg:hidden mb-8 pb-6 border-b border-gray-200 dark:border-gray-700">
+            <h2 class="text-xl font-bold text-gray-800 dark:text-white">Tabacakacaka ko Kalabu</h2>
+          </div>
+
+          <ul class="flex flex-col lg:flex-row lg:items-center gap-2 lg:gap-6 text-gray-800 dark:text-gray-200">
+
+            <!-- Home Link -->
             <li>
-                <a href="/datahub/valenilotu" class="xl"
-                  :class="{ 'mk': page === 'valenilotu' }">
-                  Tabacakacaka kei na Valenilotu
-                </a>
+              <a
+                href="/"
+                class="block px-4 py-3 lg:py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                :class="{ 'bg-blue-600 text-white dark:bg-blue-700': page === 'home' }"
+                @click="navigationOpen = false"
+              >
+                Home
+              </a>
             </li>
 
-            <!-- ===== Dropdown Menu for Veitabana Eso ===== -->
-            <li class="relative group" x-data="{ open: false }">
-              <!-- Trigger -->
-              <a 
-                href="#!" 
-                class="xl tc wf yf bg flex items-center gap-1 cursor-pointer"
-                @mouseenter="open = true"
-                @mouseleave="open = false"
-                @click.prevent="open = !open"
+            <!-- Tabacakacaka kei na Valenilotu Link -->
+            <li>
+              <a
+                href="/datahub/valenilotu"
+                class="block px-4 py-3 lg:py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                :class="{ 'bg-blue-600 text-white dark:bg-blue-700': page === 'valenilotu' }"
+                @click="navigationOpen = false"
               >
-                Veitabana Eso
-                <svg 
-                  :class="{ 'rotate-180': open }" 
-                  class="th mm we fd pf transition-transform duration-300" 
-                  xmlns="http://www.w3.org/2000/svg" 
+                Tabacakacaka kei na Valenilotu
+              </a>
+            </li>
+
+            <!-- ===== Veitabana Eso Dropdown ===== -->
+            <li class="relative" x-data="{ open: false }">
+              <!-- Desktop Trigger -->
+              <button
+                @mouseenter="$screen('lg') && (open = true)"
+                @mouseleave="$screen('lg') && (open = false)"
+                @click="open = !open"
+                class="hidden lg:flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200 w-full"
+              >
+                <span>Veitabana Eso</span>
+                <svg
+                  :class="{ 'rotate-180': open }"
+                  class="w-4 h-4 transition-transform duration-300"
+                  xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 512 512"
                   fill="currentColor"
                 >
                   <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
                 </svg>
-              </a>
+              </button>
 
-              <!-- Dropdown -->
-              <div 
+              <!-- Mobile Trigger -->
+              <button
+                @click="open = !open"
+                class="lg:hidden flex items-center justify-between w-full px-4 py-3 rounded-lg hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+              >
+                <span>Veitabana Eso</span>
+                <svg
+                  :class="{ 'rotate-180': open }"
+                  class="w-4 h-4 transition-transform duration-300"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                >
+                  <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                </svg>
+              </button>
+
+              <!-- Desktop Dropdown -->
+              <div
                 x-show="open"
-                @mouseenter="open = true"
-                @mouseleave="open = false"
-                class="absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 w-64 md:w-80 overflow-hidden pointer-events-auto"
+                @mouseenter="$screen('lg') && (open = true)"
+                @mouseleave="$screen('lg') && (open = false)"
+                class="hidden lg:block absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 w-80 pointer-events-auto"
                 x-transition:enter="transition ease-out duration-200"
                 x-transition:enter-start="opacity-0 translate-y-2 scale-95"
                 x-transition:enter-end="opacity-100 translate-y-0 scale-100"
@@ -107,186 +200,242 @@
                 x-transition:leave-start="opacity-100 translate-y-0 scale-100"
                 x-transition:leave-end="opacity-0 translate-y-2 scale-95"
               >
-                <div class="bg-gray-200 dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800">
-                  <ul class="divide-y divide-gray-100 dark:divide-gray-800">
-                    <!-- Public links (always visible) -->
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-800">
+                  <ul class="py-2">
                     <li>
-                      <a 
-                        href="/news" 
-                        class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                              hover:bg-blue-600 hover:text-white 
-                              dark:hover:bg-blue-700 dark:hover:text-white 
-                              transition duration-300 rounded-xl mx-2 my-1"
+                      <a
+                        href="/news"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
                       >
-                        <img 
-                          src="{% static 'images/megaphone.png' %}" 
-                          alt="News icon" 
-                          class="w-5 h-5 flex-shrink-0 opacity-90 group-hover:opacity-100 transition"
-                        />
-                        News
+                        <img src="{% static 'images/megaphone.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>News</span>
                       </a>
                     </li>
                     <li>
-                      <a 
-                        href="/calendar" 
-                        class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                              hover:bg-blue-600 hover:text-white 
-                              dark:hover:bg-blue-700 dark:hover:text-white 
-                              transition duration-300 rounded-xl mx-2 my-1"
+                      <a
+                        href="/calendar"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
                       >
-                        <img 
-                          src="{% static 'images/calendar.png' %}" 
-                          alt="Calendar icon" 
-                          class="w-5 h-5 flex-shrink-0 opacity-90 group-hover:opacity-100 transition"
-                        />
-                        Tuvatuva ni Veiqaravi
+                        <img src="{% static 'images/calendar.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>Tuvatuva ni Veiqaravi</span>
                       </a>
                     </li>
                     <li>
-                      <a 
-                        href="/documents" 
-                        class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                              hover:bg-blue-600 hover:text-white 
-                              dark:hover:bg-blue-700 dark:hover:text-white 
-                              transition duration-300 rounded-xl mx-2 my-1"
+                      <a
+                        href="/documents"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
                       >
-                        <img 
-                          src="{% static 'images/documentation.png' %}" 
-                          alt="Documents icon" 
-                          class="w-5 h-5 flex-shrink-0 opacity-90 group-hover:opacity-100 transition"
-                        />
-                        Ai Vola eso
+                        <img src="{% static 'images/documentation.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>Ai Vola eso</span>
                       </a>
                     </li>
                   </ul>
                 </div>
               </div>
-            </li>          
-          
-            {% if user.is_authenticated %}
-              <!-- ===== Dropdown Menu for DASHBOARDS ===== -->
-              <li class="relative group" x-data="{ open: false }">
-                <!-- Trigger -->
-                <a 
-                  href="#!" 
-                  class="xl tc wf yf bg inline-flex items-center justify-center gap-2 px-6 py-2 bg-blue-600 text-white font-semibold rounded-full shadow-md hover:bg-blue-700 hover:shadow-lg transition duration-300 cursor-pointer"
-                  :class="{ 'mk': ['attendance','dashboard','documents_dashboard','news_dashboard'].includes(page) }"
-                  @mouseenter="open = true"
-                  @mouseleave="open = false"
-                  @click.prevent="open = !open"
+
+              <!-- Mobile Submenu -->
+              <div
+                x-show="open"
+                x-collapse
+                class="lg:hidden mt-2 ml-4 space-y-1"
+              >
+                <a
+                  href="/news"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  @click="navigationOpen = false"
                 >
-                  DASHBOARDS
-                  <svg 
-                    :class="{ 'rotate-180': open }" 
-                    class="th mm we fd pf transition-transform duration-300" 
-                    xmlns="http://www.w3.org/2000/svg" 
-                    viewBox="0 0 512 512"
-                    fill="currentColor"
-                  >
-                    <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
-                  </svg>
+                  <img src="{% static 'images/megaphone.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>News</span>
                 </a>
-
-                <!-- Dropdown -->
-                <div 
-                  x-show="open"
-                  @mouseenter="open = true"
-                  @mouseleave="open = false"
-                  class="absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 w-64 md:w-80 overflow-hidden pointer-events-auto"
-                  x-transition:enter="transition ease-out duration-200"
-                  x-transition:enter-start="opacity-0 translate-y-2 scale-95"
-                  x-transition:enter-end="opacity-100 translate-y-0 scale-100"
-                  x-transition:leave="transition ease-in duration-150"
-                  x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-                  x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                <a
+                  href="/calendar"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  @click="navigationOpen = false"
                 >
-                  <div class="bg-gray-200 dark:bg-gray-900 rounded-xl shadow-lg border border-gray-200 dark:border-gray-800">
-                    <ul class="divide-y divide-gray-100 dark:divide-gray-800">
-                      <li>
-                        <a 
-                          href="{% url 'datahub:attendance_dashboard' %}"  
-                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                                hover:bg-blue-600 hover:text-white 
-                                dark:hover:bg-blue-700 dark:hover:text-white 
-                                transition duration-300 rounded-xl mx-2 my-1"
-                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'attendance' }"
-                        >
-                          <img src="{% static 'images/contract.png' %}" alt="Attendance icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
-                          Attendance Dashboard
-                        </a>
-                      </li>
-                      <li>
-                        <a 
-                          href="{% url 'datahub:main_dashboard' %}"  
-                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                                hover:bg-blue-600 hover:text-white 
-                                dark:hover:bg-blue-700 dark:hover:text-white 
-                                transition duration-300 rounded-xl mx-2 my-1"
-                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'dashboard' }"
-                        >
-                          <img src="{% static 'images/dashboard.png' %}" alt="Dashboard icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
-                          DATAHUB Dashboard
-                        </a>
-                      </li>
-                      <li>
-                        <a 
-                          href="{% url 'documents:admin_dashboard' %}"  
-                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                                hover:bg-blue-600 hover:text-white 
-                                dark:hover:bg-blue-700 dark:hover:text-white 
-                                transition duration-300 rounded-xl mx-2 my-1"
-                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'documents_dashboard' }"
-                        >
-                          <img src="{% static 'images/google-docs.png' %}" alt="Documents Dashboard icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
-                          Documents Dashboard
-                        </a>
-                      </li>
-                      <li>
-                        <a 
-                          href="{% url 'news:admin_dashboard' %}"  
-                          class="flex items-center gap-2 px-6 py-3.5 text-gray-800 dark:text-gray-200 
-                                hover:bg-blue-600 hover:text-white 
-                                dark:hover:bg-blue-700 dark:hover:text-white 
-                                transition duration-300 rounded-xl mx-2 my-1"
-                          :class="{ 'bg-blue-600 !text-white dark:bg-blue-700': page === 'news_dashboard' }"
-                        >
-                          <img src="{% static 'images/newspaper.png' %}" alt="News Dashboard icon" class="w-5 h-5 flex-shrink-0 opacity-90"/>
-                          News Dashboard
-                        </a>
-                      </li>
-                    </ul>
-                  </div>
-                </div>            
-              </li>
-              {% endif %}            
+                  <img src="{% static 'images/calendar.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>Tuvatuva ni Veiqaravi</span>
+                </a>
+                <a
+                  href="/documents"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  @click="navigationOpen = false"
+                >
+                  <img src="{% static 'images/documentation.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>Ai Vola eso</span>
+                </a>
+              </div>
+            </li>
+
+            {% if user.is_authenticated %}
+            <!-- ===== DASHBOARDS Dropdown ===== -->
+            <li class="relative" x-data="{ open: false }">
+              <!-- Desktop Trigger -->
+              <button
+                @mouseenter="$screen('lg') && (open = true)"
+                @mouseleave="$screen('lg') && (open = false)"
+                @click="open = !open"
+                class="hidden lg:inline-flex items-center gap-2 px-6 py-2 bg-blue-600 text-white font-semibold rounded-full shadow-md hover:bg-blue-700 hover:shadow-lg transition duration-300"
+                :class="{ 'bg-blue-700 ring-2 ring-blue-300': ['attendance','dashboard','documents_dashboard','news_dashboard'].includes(page) }"
+              >
+                <span>DASHBOARDS</span>
+                <svg
+                  :class="{ 'rotate-180': open }"
+                  class="w-4 h-4 transition-transform duration-300"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                >
+                  <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                </svg>
+              </button>
+
+              <!-- Mobile Trigger -->
+              <button
+                @click="open = !open"
+                class="lg:hidden flex items-center justify-between w-full px-4 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 transition duration-300"
+                :class="{ 'bg-blue-700 ring-2 ring-blue-300': ['attendance','dashboard','documents_dashboard','news_dashboard'].includes(page) }"
+              >
+                <span>DASHBOARDS</span>
+                <svg
+                  :class="{ 'rotate-180': open }"
+                  class="w-4 h-4 transition-transform duration-300"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 512 512"
+                  fill="currentColor"
+                >
+                  <path d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z"/>
+                </svg>
+              </button>
+
+              <!-- Desktop Dropdown -->
+              <div
+                x-show="open"
+                @mouseenter="$screen('lg') && (open = true)"
+                @mouseleave="$screen('lg') && (open = false)"
+                class="hidden lg:block absolute left-1/2 top-full z-50 mt-2 -translate-x-1/2 w-80 pointer-events-auto"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+              >
+                <div class="bg-white dark:bg-gray-900 rounded-xl shadow-xl border border-gray-200 dark:border-gray-800">
+                  <ul class="py-2">
+                    <li>
+                      <a
+                        href="{% url 'datahub:attendance_dashboard' %}"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
+                        :class="{ 'bg-blue-600 !text-white': page === 'attendance' }"
+                      >
+                        <img src="{% static 'images/contract.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>Attendance Dashboard</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="{% url 'datahub:main_dashboard' %}"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
+                        :class="{ 'bg-blue-600 !text-white': page === 'dashboard' }"
+                      >
+                        <img src="{% static 'images/dashboard.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>DATAHUB Dashboard</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="{% url 'documents:admin_dashboard' %}"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
+                        :class="{ 'bg-blue-600 !text-white': page === 'documents_dashboard' }"
+                      >
+                        <img src="{% static 'images/google-docs.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>Documents Dashboard</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="{% url 'news:admin_dashboard' %}"
+                        class="flex items-center gap-3 px-6 py-3 text-gray-800 dark:text-gray-200 hover:bg-blue-600 hover:text-white transition duration-200"
+                        :class="{ 'bg-blue-600 !text-white': page === 'news_dashboard' }"
+                      >
+                        <img src="{% static 'images/newspaper.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                        <span>News Dashboard</span>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Mobile Submenu -->
+              <div
+                x-show="open"
+                x-collapse
+                class="lg:hidden mt-2 ml-4 space-y-1"
+              >
+                <a
+                  href="{% url 'datahub:attendance_dashboard' %}"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  :class="{ 'bg-blue-600 !text-white': page === 'attendance' }"
+                  @click="navigationOpen = false"
+                >
+                  <img src="{% static 'images/contract.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>Attendance Dashboard</span>
+                </a>
+                <a
+                  href="{% url 'datahub:main_dashboard' %}"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  :class="{ 'bg-blue-600 !text-white': page === 'dashboard' }"
+                  @click="navigationOpen = false"
+                >
+                  <img src="{% static 'images/dashboard.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>DATAHUB Dashboard</span>
+                </a>
+                <a
+                  href="{% url 'documents:admin_dashboard' %}"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  :class="{ 'bg-blue-600 !text-white': page === 'documents_dashboard' }"
+                  @click="navigationOpen = false"
+                >
+                  <img src="{% static 'images/google-docs.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>Documents Dashboard</span>
+                </a>
+                <a
+                  href="{% url 'news:admin_dashboard' %}"
+                  class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-blue-50 dark:hover:bg-gray-800 transition duration-200"
+                  :class="{ 'bg-blue-600 !text-white': page === 'news_dashboard' }"
+                  @click="navigationOpen = false"
+                >
+                  <img src="{% static 'images/newspaper.png' %}" alt="" class="w-5 h-5 flex-shrink-0" />
+                  <span>News Dashboard</span>
+                </a>
+              </div>
+            </li>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+        <form method="POST" action="{% url 'logout_view' %}" class="inline">
+          {% csrf_token %}
+          <button
+            type="submit"
+            :class="{ 'opacity-90' : page === 'home', 'shadow-lg' : page === 'home' && stickyMenu }"
+            class="inline-flex items-center justify-center px-6 py-2 min-w-[120px] bg-red-600 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-xl transition duration-300">
+            Sign Out
+          </button>
+        </form>
+      {% else %}
+        <a href="{% url 'login_view' %}"
+          :class="{ 'opacity-90' : page === 'home', 'shadow-lg' : page === 'home' && stickyMenu }"
+          class="inline-flex items-center justify-center px-6 py-2 min-w-[120px] bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-xl transition duration-300">
+          Sign In
+        </a>
+      {% endif %}
+
           </ul>
-        </nav>
-      </div>          
-
-     <div class="tc wf ig pb no">
-
-  {% if user.is_authenticated %}
-    <form method="POST" action="{% url 'logout_view' %}" class="inline">
-      {% csrf_token %}
-      <button
-        type="submit"
-        :class="{ 'opacity-90' : page === 'home', 'shadow-lg' : page === 'home' && stickyMenu }"
-        class="inline-flex items-center justify-center px-6 py-2 min-w-[120px] bg-red-600 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-xl transition duration-300">
-        Sign Out
-      </button>
-    </form>
-  {% else %}
-    <a href="{% url 'login_view' %}"
-      :class="{ 'opacity-90' : page === 'home', 'shadow-lg' : page === 'home' && stickyMenu }"
-      class="inline-flex items-center justify-center px-6 py-2 min-w-[120px] bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-xl transition duration-300">
-      Sign In
-    </a>
-  {% endif %}
-
-</div>
-
+        </div>
+      </nav>
     </div>
-  </header>
+  </div>
+</header>
 
   <!-- ===== Header End ===== -->
 
@@ -375,10 +524,10 @@ function showEventModal(eventInfo) {
     <div class="bb ze ki xn 2xl:ud-px-0 bg-blue-600">
       <!-- Footer Bottom -->
       <div class="bh ch pm tc uf sf yo wf xf ap cg fp bj">
-        
+
         <div class="animate_top text-white">
           <p class="text-center">
-            &copy; 2026 – {% now "Y" %}. Tabacakacaka ko Kalabu copyright. All rights reserved.     Powered by 
+            &copy; 2026 – {% now "Y" %}. Tabacakacaka ko Kalabu copyright. All rights reserved.     Powered by
             <a href="https://faithtech.pythonanywhere.com/" target="_blank">Faith Technology</a>
           </p>
         </div>
@@ -400,7 +549,7 @@ function showEventModal(eventInfo) {
 
   <!-- ====== Back To Top End ===== -->
 
-  
+
   <script defer src="{% static 'bundle.js' %}"></script>
 </body>
 

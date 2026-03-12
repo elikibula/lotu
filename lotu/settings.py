@@ -18,7 +18,12 @@ SECRET_KEY = 'django-insecure-v&i@-7!7%nbh5)wzit^9$f%6a8+a03h_tzhmei9a^=t!t*%24k
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['127.0.0.1','localhost']
+ALLOWED_HOSTS = [
+    'www.kalabumethodist.org',
+    'https://www.kalabumethodist.org',
+    'lotu.pythonanywhere.com',
+    'www.lotu.pythonanywhere.com',
+]
 
 
 # Application definition
@@ -31,7 +36,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
-    'django_summernote', 
+    'django_summernote',
     'widget_tweaks',
 
     'mainapp',
@@ -87,16 +92,26 @@ WSGI_APPLICATION = 'lotu.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.2/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql',
-        'NAME': os.getenv('DB_NAME', 'tc_kalabu'),
-        'USER': os.getenv('DB_USER', 'tc_kalabu'),
-        'PASSWORD': os.getenv('DB_PASSWORD', ''),
-        'HOST': os.getenv('DB_HOST', 'localhost'),
-        'PORT': os.getenv('DB_PORT', '5432'),
+if os.environ.get('PYTHONANYWHERE_DOMAIN'):
+    # Running on PythonAnywhere (use SQLite)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.sqlite3',
+            'NAME': os.path.join(BASE_DIR, 'db.sqlite3'),
+        }
     }
-}
+else:
+    # Local development (PostgreSQL)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': os.getenv('DB_NAME', 'tc_kalabu'),
+            'USER': os.getenv('DB_USER', 'tc_kalabu'),
+            'PASSWORD': os.getenv('DB_PASSWORD', ''),
+            'HOST': os.getenv('DB_HOST', 'localhost'),
+            'PORT': os.getenv('DB_PORT', '5432'),
+        }
+    }
 
 STATIC_URL = '/static/'
 
@@ -153,7 +168,7 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
-LANGUAGE_CODE = 'en-us'
+LANGUAGE_CODE = 'en-gb'
 
 TIME_ZONE = 'UTC'
 
